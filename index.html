@@ -165,18 +165,16 @@
       <button class="btn-back-title">タイトルへ戻る</button>
     </section>
 
-    <!-- 4. クイズプレイ画面（対戦・勉強共通） -->
+    <!-- 4. クイズプレイ画面 -->
     <section id="screen-game" class="panel hidden">
       <div id="game-header" class="status-box" aria-live="polite"></div>
       
-      <!-- 対戦モード用：プレイヤー出題フェーズ -->
       <div id="player-ask-area" class="hidden">
         <h3 id="player-ask-title">あなたの出題ターンです</h3>
         <p>相手にぶつける問題を1つ選んでください。</p>
         <div id="player-question-choices"></div>
       </div>
 
-      <!-- 回答フェーズ（対戦のNPC出題＆勉強モード共通） -->
       <div id="answer-area" class="hidden">
         <h3 id="question-meta">ジャンル・難易度</h3>
         <p id="question-text" style="font-size: 1.25rem; font-weight: bold;"></p>
@@ -188,7 +186,6 @@
         </div>
       </div>
 
-      <!-- 解説・結果フィードバックエリア -->
       <div id="feedback-area" class="hidden status-box" aria-live="assertive">
         <p id="feedback-text"></p>
         <button id="btn-next-turn">次へ進む</button>
@@ -221,11 +218,855 @@
     </section>
   </main>
 
-  <!-- スクリーンリーダー用の非表示ライブリージョン -->
   <div id="sr-announcer" aria-live="polite" style="position:absolute; left:-9999px;"></div>
 
-  <!-- 問題データとロジックの読み込み -->
-  <script src="questions.js"></script>
-  <script src="app.js"></script>
+  <script>
+// =========================================================================
+// 【ここから問題データ】問題の追加・削除・ジャンル編集はここで行います
+// =========================================================================
+
+const GENRES = {
+  1: "歴史・地理・社会",
+  2: "文学・語学・芸術",
+  3: "科学・自然",
+  4: "芸能・音楽・映画",
+  5: "アニメ・漫画・ゲーム",
+  6: "生活・グルメ・雑学",
+  7: "その他"
+};
+
+const NPCS = [
+  {
+    id: "npc_student",
+    name: "アカリ（物知りな女子高生）",
+    description: "アニメやゲーム、日常の雑学が得意。最初は手加減してくれます。",
+    favoriteGenres: [5, 6],
+    baseDifficulty: 1
+  },
+  {
+    id: "npc_artist",
+    name: "レン（流浪の芸術家）",
+    description: "文学、芸術、音楽や映画に深い造詣を持っています。",
+    favoriteGenres: [2, 4],
+    baseDifficulty: 2
+  },
+  {
+    id: "npc_professor",
+    name: "タカハシ教授（博識な大学教授）",
+    description: "歴史・地理や科学の専門家。手強い相手ですが、降参すると優しくなります。",
+    favoriteGenres: [1, 3],
+    baseDifficulty: 3
+  },
+  {
+    id: "npc_master",
+    name: "ミステリアス・Q（謎のクイズ王）",
+    description: "全ジャンルから難問を出題してくる伝説の挑戦者。",
+    favoriteGenres: [1, 2, 3, 4, 5, 6, 7],
+    baseDifficulty: 3
+  }
+];
+
+const QUIZ_DATA = [
+  // --- 1: 歴史・地理・社会 ---
+  {
+    genre: 1,
+    difficulty: 1,
+    question: "日本で一番面積が大きい都道府県はどこでしょう？",
+    choices: ["北海道", "岩手県", "福島県", "長野県"],
+    answer: 0,
+    explanation: "北海道の面積は約83,424平方キロメートルで、日本の国土の約22%を占めます。"
+  },
+  {
+    genre: 1,
+    difficulty: 2,
+    question: "1192年（または1185年）に鎌倉幕府を開いた人物は誰でしょう？",
+    choices: ["源義経", "源頼朝", "平清盛", "足利尊氏"],
+    answer: 1,
+    explanation: "源頼朝が征夷大将軍に任命され、鎌倉に幕府を開きました。"
+  },
+  {
+    genre: 1,
+    difficulty: 3,
+    question: "世界で最も長い川はどれでしょう？",
+    choices: ["アマゾン川", "ナイル川", "長江", "ミシシッピ川"],
+    answer: 1,
+    explanation: "アフリカ大陸を流れるナイル川が全長約6,650kmで世界最長とされています。"
+  },
+  {
+    genre: 1,
+    difficulty: 4,
+    question: "西暦79年のヴェスヴィオ火山の噴火によって埋没した古代ローマの都市はどこでしょう？",
+    choices: ["カルタゴ", "ポンペイ", "アレクサンドリア", "コンスタンティノープル"],
+    answer: 1,
+    explanation: "ポンペイは火山灰に埋もれたため、当時の街並みが極めて良好な状態で保存されました。"
+  },
+
+  // --- 2: 文学・語学・芸術 ---
+  {
+    genre: 2,
+    difficulty: 1,
+    question: "『吾輩は猫である』や『坊っちゃん』を書いた明治時代の作家は誰でしょう？",
+    choices: ["芥川龍之介", "太宰治", "夏目漱石", "森鴎外"],
+    answer: 2,
+    explanation: "夏目漱石の代表作です。"
+  },
+  {
+    genre: 2,
+    difficulty: 2,
+    question: "レオナルド・ダ・ヴィンチが描いた、謎めいた微笑みで有名な絵画は何でしょう？",
+    choices: ["最後の晩餐", "モナ・リザ", "ひまわり", "叫び"],
+    answer: 1,
+    explanation: "パリのルーヴル美術館に所蔵されている『モナ・リザ』です。"
+  },
+  {
+    genre: 2,
+    difficulty: 3,
+    question: "英語で「一石二鳥」を意味することわざに含まれる鳥は何でしょう？",
+    choices: ["カラス", "スズメ", "ハト", "特定の種類はない（birds）"],
+    answer: 3,
+    explanation: "Kill two birds with one stone（1つの石で2羽の鳥を仕留める）と言います。"
+  },
+  {
+    genre: 2,
+    difficulty: 4,
+    question: "紫式部が書いた『源氏物語』は、全部で何帖（巻）から構成されているでしょう？",
+    choices: ["36帖", "48帖", "54帖", "108帖"],
+    answer: 2,
+    explanation: "『源氏物語』は全54帖からなる長編物語です。"
+  },
+
+  // --- 3: 科学・自然 ---
+  {
+    genre: 3,
+    difficulty: 1,
+    question: "水の化学式は次のうちどれでしょう？",
+    choices: ["CO2", "H2O", "O2", "NaCl"],
+    answer: 1,
+    explanation: "水素原子2つと酸素原子1つが結びついたH2Oです。"
+  },
+  {
+    genre: 3,
+    difficulty: 2,
+    question: "太陽系の惑星の中で、最も大きい惑星はどれでしょう？",
+    choices: ["地球", "火星", "土星", "木星"],
+    answer: 3,
+    explanation: "木星は太陽系最大の惑星で、直径は地球の約11倍あります。"
+  },
+  {
+    genre: 3,
+    difficulty: 3,
+    question: "植物が光を受けてデンプンなどの栄養分を作る働きを何というでしょう？",
+    choices: ["呼吸", "蒸散", "光合成", "発酵"],
+    answer: 2,
+    explanation: "葉緑体で二酸化炭素と水から養分と酸素を作る光合成です。"
+  },
+  {
+    genre: 3,
+    difficulty: 4,
+    question: "絶対零度は摂氏（℃）で表すと約何度でしょう？",
+    choices: ["マイナス100度", "マイナス273.15度", "マイナス459.67度", "0度"],
+    answer: 1,
+    explanation: "熱力学温度の0ケルビンは、摂氏マイナス273.15度です。"
+  },
+
+  // --- 4: 芸能・音楽・映画 ---
+  {
+    genre: 4,
+    difficulty: 1,
+    question: "オーケストラで指揮者が手に持つ細い棒を何というでしょう？",
+    choices: ["タクト（指揮棒）", "バチ", "ピック", "弓"],
+    answer: 0,
+    explanation: "ドイツ語でタクト（Takt）、英語でバトン（Baton）と呼ばれます。"
+  },
+  {
+    genre: 4,
+    difficulty: 2,
+    question: "映画『となりのトトロ』や『千と千尋の神隠し』を制作したアニメーションスタジオはどこでしょう？",
+    choices: ["スタジオジブリ", "京都アニメーション", "東映アニメーション", "ピクサー"],
+    answer: 0,
+    explanation: "宮崎駿監督らが中心となって設立したスタジオジブリの作品です。"
+  },
+  {
+    genre: 4,
+    difficulty: 3,
+    question: "ベートーヴェンの交響曲第9番の通称は何でしょう？",
+    choices: ["運命", "英雄", "田園", "合唱"],
+    answer: 3,
+    explanation: "第4楽章に独唱と合唱が加わるため『合唱』と呼ばれます。"
+  },
+
+  // --- 5: アニメ・漫画・ゲーム ---
+  {
+    genre: 5,
+    difficulty: 1,
+    question: "ゲーム『スーパーマリオブラザーズ』で、マリオの双子の弟の名前は何でしょう？",
+    choices: ["ワリオ", "ルイージ", "ヨッシー", "キノピオ"],
+    answer: 1,
+    explanation: "緑色の帽子と服が特徴のルイージです。"
+  },
+  {
+    genre: 5,
+    difficulty: 2,
+    question: "漫画『ドラえもん』で、ドラえもんが最も苦手とする動物は何でしょう？",
+    choices: ["イヌ", "ネコ", "ネズミ", "ヘビ"],
+    answer: 2,
+    explanation: "耳をかじられて以来、ネズミが大の苦手です。"
+  },
+  {
+    genre: 5,
+    difficulty: 3,
+    question: "RPG『ドラゴンクエスト』シリーズで、HPを回復する基本の呪文は何でしょう？",
+    choices: ["メラ", "ホイミ", "ギラ", "ルーラ"],
+    answer: 1,
+    explanation: "ホイミは味方1人のHPを回復する呪文です。"
+  },
+
+  // --- 6: 生活・グルメ・雑学 ---
+  {
+    genre: 6,
+    difficulty: 1,
+    question: "お寿司屋さんで「あがり」と言ったら何を指すでしょう？",
+    choices: ["お茶", "しょうゆ", "ガリ", "お会計"],
+    answer: 0,
+    explanation: "お寿司屋さんではお茶のことを「あがり」と呼びます。"
+  },
+  {
+    genre: 6,
+    difficulty: 2,
+    question: "トマトの原産地はどこでしょう？",
+    choices: ["イタリア", "日本", "南アメリカのアンデス高原", "エジプト"],
+    answer: 2,
+    explanation: "イタリア料理のイメージが強いですが、原産は南米のアンデス地方です。"
+  },
+  {
+    genre: 6,
+    difficulty: 3,
+    question: "1円玉の重さはちょうど何グラムでしょう？",
+    choices: ["1グラム", "2グラム", "3グラム", "5グラム"],
+    answer: 0,
+    explanation: "アルミニウム製の1円玉は、1枚ちょうど1グラムに作られています。"
+  },
+
+  // --- 7: その他 ---
+  {
+    genre: 7,
+    difficulty: 1,
+    question: "トランプのカードはジョーカーを除くと全部で何枚あるでしょう？",
+    choices: ["48枚", "50枚", "52枚", "54枚"],
+    answer: 2,
+    explanation: "4つのマーク×13枚で合計52枚です。"
+  },
+  {
+    genre: 7,
+    difficulty: 2,
+    question: "オリンピックは何年に一度開催されるでしょう？",
+    choices: ["2年", "3年", "4年", "5年"],
+    answer: 2,
+    explanation: "夏季・冬季ともにそれぞれ4年に1度開催されます。"
+  }
+];
+
+// =========================================================================
+// 【ここまで問題データ】以下はゲーム本体ロジックです
+// =========================================================================
+
+const state = {
+  ttsEnabled: false,
+  ttsRate: 1.0,
+  lastSpokenText: "",
+  bgmEnabled: false,
+  bgmInterval: null,
+  audioCtx: null,
+  mode: null,
+  npc: null,
+  battleMaxQuestions: 5,
+  playerTurnCount: 0,
+  npcTurnCount: 0,
+  playerScore: 0,
+  npcScore: 0,
+  isPlayerAsking: true,
+  currentBattleDifficulty: 1,
+  studyGenre: "all",
+  studyDifficulty: "1",
+  studyMaxQuestions: 5,
+  studyCount: 0,
+  studyCorrect: 0,
+  currentQuestion: null,
+  usedQuestionIndices: new Set()
+};
+
+const STORAGE_KEY = "tankyu_quiz_stats_v1";
+
+function loadStats() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    battle: {},
+    study: { totalAnswered: 0, totalCorrect: 0, byGenre: {} }
+  };
+}
+
+function saveStats(stats) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+  } catch (e) {}
+}
+
+function speak(text, interrupt = true) {
+  state.lastSpokenText = text;
+  const sr = document.getElementById("sr-announcer");
+  if (sr) {
+    sr.textContent = "";
+    setTimeout(() => { sr.textContent = text; }, 50);
+  }
+
+  if (!state.ttsEnabled || !("speechSynthesis" in window)) return;
+  if (interrupt) window.speechSynthesis.cancel();
+  const uttr = new SpeechSynthesisUtterance(text);
+  uttr.lang = "ja-JP";
+  uttr.rate = state.ttsRate;
+  window.speechSynthesis.speak(uttr);
+}
+
+function toggleBgm() {
+  state.bgmEnabled = !state.bgmEnabled;
+  const btn = document.getElementById("toggle-bgm-btn");
+  btn.textContent = `BGM: ${state.bgmEnabled ? "オン" : "オフ"}`;
+  btn.setAttribute("aria-pressed", state.bgmEnabled);
+  if (state.bgmEnabled) startBgm();
+  else stopBgm();
+}
+
+function startBgm() {
+  if (!state.audioCtx) {
+    state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (state.audioCtx.state === "suspended") state.audioCtx.resume();
+  if (state.bgmInterval) return;
+
+  const notes = [261.63, 329.63, 392.00, 493.88, 392.00, 329.63];
+  let step = 0;
+
+  state.bgmInterval = setInterval(() => {
+    if (!state.bgmEnabled) return;
+    const osc = state.audioCtx.createOscillator();
+    const gain = state.audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = notes[step % notes.length];
+    gain.gain.setValueAtTime(0.03, state.audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, state.audioCtx.currentTime + 0.8);
+    osc.connect(gain);
+    gain.connect(state.audioCtx.destination);
+    osc.start();
+    osc.stop(state.audioCtx.currentTime + 0.85);
+    step++;
+  }, 900);
+}
+
+function stopBgm() {
+  if (state.bgmInterval) {
+    clearInterval(state.bgmInterval);
+    state.bgmInterval = null;
+  }
+}
+
+function showScreen(screenId) {
+  const screens = [
+    "screen-title",
+    "screen-battle-setup",
+    "screen-study-setup",
+    "screen-game",
+    "screen-result",
+    "screen-stats"
+  ];
+  screens.forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+  document.getElementById(screenId).classList.remove("hidden");
+}
+
+function initApp() {
+  const ttsBtn = document.getElementById("toggle-tts-btn");
+  ttsBtn.addEventListener("click", () => {
+    state.ttsEnabled = !state.ttsEnabled;
+    ttsBtn.textContent = `音声読み上げ: ${state.ttsEnabled ? "オン" : "オフ"}`;
+    ttsBtn.setAttribute("aria-pressed", state.ttsEnabled);
+    if (state.ttsEnabled) {
+      speak("音声読み上げをオンにしました。タンキュウ、テキスト読み上げクイズゲーム。");
+    } else {
+      window.speechSynthesis.cancel();
+    }
+  });
+
+  document.getElementById("tts-rate").addEventListener("change", (e) => {
+    state.ttsRate = parseFloat(e.target.value);
+    speak(`読み上げ速度を${e.target.options[e.target.selectedIndex].text}に変更しました。`);
+  });
+
+  document.getElementById("toggle-bgm-btn").addEventListener("click", toggleBgm);
+  document.getElementById("replay-speech-btn").addEventListener("click", () => {
+    if (state.lastSpokenText) speak(state.lastSpokenText);
+  });
+
+  document.getElementById("btn-mode-battle").addEventListener("click", openBattleSetup);
+  document.getElementById("btn-mode-study").addEventListener("click", openStudySetup);
+  document.getElementById("btn-show-stats").addEventListener("click", showStatsScreen);
+
+  document.querySelectorAll(".btn-back-title").forEach(btn => {
+    btn.addEventListener("click", () => {
+      showScreen("screen-title");
+      speak("タイトル画面に戻りました。対戦モード、勉強モード、成績を見るから選択してください。");
+    });
+  });
+
+  initNpcSelect();
+  document.getElementById("btn-random-npc").addEventListener("click", () => {
+    const idx = Math.floor(Math.random() * NPCS.length);
+    const sel = document.getElementById("select-npc");
+    sel.selectedIndex = idx;
+    updateNpcDescription();
+  });
+  document.getElementById("select-npc").addEventListener("change", updateNpcDescription);
+  document.getElementById("btn-start-battle").addEventListener("click", startBattleGame);
+
+  initGenreSelect();
+  document.getElementById("btn-start-study").addEventListener("click", startStudyGame);
+
+  document.getElementById("btn-pass").addEventListener("click", handlePlayerPass);
+  document.getElementById("btn-surrender").addEventListener("click", handlePlayerSurrender);
+  document.getElementById("btn-next-turn").addEventListener("click", proceedNextTurn);
+  document.getElementById("btn-quit-game").addEventListener("click", () => {
+    if (state.mode === "study" && state.studyMaxQuestions === 0 && state.studyCount > 0) {
+      finishStudyGame();
+    } else {
+      showScreen("screen-title");
+      speak("ゲームを中断してタイトル画面に戻りました。");
+    }
+  });
+
+  document.getElementById("btn-reset-stats").addEventListener("click", () => {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    showStatsScreen();
+    speak("成績データをリセットしました。");
+  });
+}
+
+function initNpcSelect() {
+  const sel = document.getElementById("select-npc");
+  sel.innerHTML = "";
+  NPCS.forEach(npc => {
+    const opt = document.createElement("option");
+    opt.value = npc.id;
+    opt.textContent = npc.name;
+    sel.appendChild(opt);
+  });
+}
+
+function updateNpcDescription() {
+  const npcId = document.getElementById("select-npc").value;
+  const npc = NPCS.find(n => n.id === npcId);
+  const stats = loadStats();
+  const npcStat = stats.battle[npcId] || { wins: 0, losses: 0, difficultyOffset: 0 };
+  const genreNames = npc.favoriteGenres.map(g => GENRES[g]).join("、");
+  const currentDiff = Math.min(4, Math.max(1, npc.baseDifficulty + (npcStat.difficultyOffset || 0)));
+
+  const desc = `${npc.name}：${npc.description} 得意ジャンルは「${genreNames}」。現在の相手レベルは難易度${currentDiff}です。（戦績: ${npcStat.wins}勝 ${npcStat.losses}敗）`;
+  document.getElementById("npc-desc-box").textContent = desc;
+  speak(desc);
+}
+
+function openBattleSetup() {
+  showScreen("screen-battle-setup");
+  updateNpcDescription();
+}
+
+function initGenreSelect() {
+  const sel = document.getElementById("select-study-genre");
+  Object.entries(GENRES).forEach(([id, name]) => {
+    const opt = document.createElement("option");
+    opt.value = id;
+    opt.textContent = `${id}: ${name}`;
+    sel.appendChild(opt);
+  });
+}
+
+function openStudySetup() {
+  showScreen("screen-study-setup");
+  speak("勉強モードの設定です。ジャンル、難易度、出題数を選んで開始してください。");
+}
+
+function getFilteredQuestions(genresArray, targetDiff) {
+  let pool = QUIZ_DATA.map((q, idx) => ({ ...q, _idx: idx }))
+    .filter(q => !state.usedQuestionIndices.has(q._idx));
+
+  if (pool.length === 0) {
+    state.usedQuestionIndices.clear();
+    pool = QUIZ_DATA.map((q, idx) => ({ ...q, _idx: idx }));
+  }
+
+  if (genresArray && genresArray.length > 0) {
+    const genreFiltered = pool.filter(q => genresArray.includes(q.genre));
+    if (genreFiltered.length > 0) pool = genreFiltered;
+  }
+
+  if (targetDiff && targetDiff !== "all") {
+    const diffNum = parseInt(targetDiff, 10);
+    const exact = pool.filter(q => q.difficulty === diffNum);
+    if (exact.length > 0) return exact;
+
+    const near = pool.filter(q => Math.abs(q.difficulty - diffNum) <= 1);
+    if (near.length > 0) return near;
+  }
+
+  return pool;
+}
+
+function startBattleGame() {
+  const npcId = document.getElementById("select-npc").value;
+  state.npc = NPCS.find(n => n.id === npcId);
+  state.battleMaxQuestions = parseInt(document.getElementById("select-battle-count").value, 10);
+  state.mode = "battle";
+  state.playerTurnCount = 0;
+  state.npcTurnCount = 0;
+  state.playerScore = 0;
+  state.npcScore = 0;
+  state.isPlayerAsking = true;
+  state.usedQuestionIndices.clear();
+
+  const stats = loadStats();
+  const npcStat = stats.battle[npcId] || { difficultyOffset: 0 };
+  state.currentBattleDifficulty = Math.min(4, Math.max(1, state.npc.baseDifficulty + (npcStat.difficultyOffset || 0)));
+
+  showScreen("screen-game");
+  updateBattleHeader();
+  startPlayerAskPhase();
+}
+
+function updateBattleHeader() {
+  const header = document.getElementById("game-header");
+  header.textContent = `【対戦中】相手: ${state.npc.name}（難易度Lv.${state.currentBattleDifficulty}） | あなた: ${state.playerScore}点 vs 相手: ${state.npcScore}点 | 残り出題数: あなた${state.battleMaxQuestions - state.playerTurnCount}問 / 相手${state.battleMaxQuestions - state.npcTurnCount}問`;
+}
+
+function startPlayerAskPhase() {
+  document.getElementById("player-ask-area").classList.remove("hidden");
+  document.getElementById("answer-area").classList.add("hidden");
+  document.getElementById("feedback-area").classList.add("hidden");
+
+  const pool = getFilteredQuestions(null, null);
+  const shuffled = pool.sort(() => Math.random() - 0.5).slice(0, 3);
+
+  const container = document.getElementById("player-question-choices");
+  container.innerHTML = "";
+
+  let speechText = `あなたの出題ターンです。相手にぶつける問題を1つ選んでください。`;
+
+  shuffled.forEach((q, i) => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    const label = `候補${i + 1} [${GENRES[q.genre]} / 難易度${q.difficulty}]: ${q.question}`;
+    btn.textContent = label;
+    speechText += ` ${label}。`;
+
+    btn.addEventListener("click", () => {
+      state.usedQuestionIndices.add(q._idx);
+      state.playerTurnCount++;
+      resolveNpcAnswer(q);
+    });
+    container.appendChild(btn);
+  });
+
+  speak(speechText);
+}
+
+function resolveNpcAnswer(q) {
+  document.getElementById("player-ask-area").classList.add("hidden");
+  const feedbackArea = document.getElementById("feedback-area");
+  feedbackArea.classList.remove("hidden");
+
+  const isFavorite = state.npc.favoriteGenres.includes(q.genre);
+  let correctChance = isFavorite ? 0.85 : 0.55;
+  if (q.difficulty >= 3 && !isFavorite) correctChance -= 0.2;
+
+  const isNpcCorrect = Math.random() < correctChance;
+  const correctText = q.choices[q.answer];
+
+  let msg = "";
+  if (isNpcCorrect) {
+    state.npcScore++;
+    msg = `${state.npc.name}の回答：「${correctText}」……正解！相手に1点入りました。`;
+  } else {
+    msg = `${state.npc.name}は不正解でした！正解は「${correctText}」です。`;
+  }
+  if (q.explanation) msg += ` 解説：${q.explanation}`;
+
+  updateBattleHeader();
+  document.getElementById("feedback-text").textContent = msg;
+  speak(msg);
+  state.isPlayerAsking = false;
+}
+
+function startNpcAskPhase() {
+  document.getElementById("player-ask-area").classList.add("hidden");
+  document.getElementById("answer-area").classList.remove("hidden");
+  document.getElementById("feedback-area").classList.add("hidden");
+  document.getElementById("battle-actions").classList.remove("hidden");
+
+  const useFav = Math.random() < 0.7;
+  const targetGenres = useFav ? state.npc.favoriteGenres : null;
+  const pool = getFilteredQuestions(targetGenres, state.currentBattleDifficulty);
+  const q = pool[Math.floor(Math.random() * pool.length)];
+
+  state.currentQuestion = q;
+  state.usedQuestionIndices.add(q._idx);
+  state.npcTurnCount++;
+
+  renderQuestionToAnswer(q, `${state.npc.name}からの出題`);
+}
+
+function handlePlayerPass() {
+  const q = state.currentQuestion;
+  const correctText = q.choices[q.answer];
+
+  if (state.currentBattleDifficulty > 1) {
+    state.currentBattleDifficulty--;
+  }
+
+  document.getElementById("answer-area").classList.add("hidden");
+  const feedbackArea = document.getElementById("feedback-area");
+  feedbackArea.classList.remove("hidden");
+
+  const msg = `パスしました。正解は「${correctText}」でした。${state.npc.name}は少し手加減して、次の出題難易度をレベル${state.currentBattleDifficulty}に下げてくれました。`;
+  updateBattleHeader();
+  document.getElementById("feedback-text").textContent = msg;
+  speak(msg);
+  state.isPlayerAsking = true;
+}
+
+function handlePlayerSurrender() {
+  const stats = loadStats();
+  const npcId = state.npc.id;
+  if (!stats.battle[npcId]) {
+    stats.battle[npcId] = { wins: 0, losses: 0, draws: 0, playerCorrect: 0, totalQuestions: 0, difficultyOffset: 0 };
+  }
+  stats.battle[npcId].losses++;
+  stats.battle[npcId].difficultyOffset = Math.max(-2, (stats.battle[npcId].difficultyOffset || 0) - 1);
+  saveStats(stats);
+
+  showScreen("screen-result");
+  const msg = `「参った」を選択しました。今回の対戦はあなたの降参（負け）となります。しかし、${state.npc.name}はあなたの実力を考慮し、次回の対戦ではもう少し簡単な問題を出してくれるようになりました。`;
+  document.getElementById("result-summary").textContent = msg;
+  speak(msg);
+}
+
+function startStudyGame() {
+  state.mode = "study";
+  state.studyGenre = document.getElementById("select-study-genre").value;
+  state.studyDifficulty = document.getElementById("select-study-diff").value;
+  state.studyMaxQuestions = parseInt(document.getElementById("select-study-count").value, 10);
+  state.studyCount = 0;
+  state.studyCorrect = 0;
+  state.usedQuestionIndices.clear();
+
+  showScreen("screen-game");
+  nextStudyQuestion();
+}
+
+function nextStudyQuestion() {
+  document.getElementById("player-ask-area").classList.add("hidden");
+  document.getElementById("answer-area").classList.remove("hidden");
+  document.getElementById("feedback-area").classList.add("hidden");
+  document.getElementById("battle-actions").classList.add("hidden");
+
+  const genresArr = state.studyGenre === "all" ? null : [parseInt(state.studyGenre, 10)];
+  const pool = getFilteredQuestions(genresArr, state.studyDifficulty);
+  const q = pool[Math.floor(Math.random() * pool.length)];
+
+  state.currentQuestion = q;
+  state.usedQuestionIndices.add(q._idx);
+  state.studyCount++;
+
+  const maxLabel = state.studyMaxQuestions === 0 ? "無制限" : `${state.studyMaxQuestions}問`;
+  document.getElementById("game-header").textContent = `【勉強モード】第${state.studyCount}問（全${maxLabel}） | 現在の正解数: ${state.studyCorrect}問`;
+
+  renderQuestionToAnswer(q, `第${state.studyCount}問`);
+}
+
+function renderQuestionToAnswer(q, prefixText) {
+  const diffNames = { 1: "簡単", 2: "普通", 3: "難しい", 4: "博士" };
+  const metaText = `${prefixText} ｜ ジャンル：${GENRES[q.genre]} ｜ 難易度：${diffNames[q.difficulty]}`;
+  document.getElementById("question-meta").textContent = metaText;
+  document.getElementById("question-text").textContent = q.question;
+
+  const container = document.getElementById("choices-container");
+  container.innerHTML = "";
+
+  let speechText = `${metaText}。問題。${q.question}。`;
+
+  q.choices.forEach((choice, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.textContent = `${idx + 1}. ${choice}`;
+    speechText += ` ${idx + 1}番、${choice}。`;
+
+    btn.addEventListener("click", () => handleAnswerSubmit(idx));
+    container.appendChild(btn);
+  });
+
+  speak(speechText);
+}
+
+function handleAnswerSubmit(selectedIndex) {
+  const q = state.currentQuestion;
+  const isCorrect = selectedIndex === q.answer;
+  const correctText = q.choices[q.answer];
+
+  document.getElementById("answer-area").classList.add("hidden");
+  const feedbackArea = document.getElementById("feedback-area");
+  feedbackArea.classList.remove("hidden");
+
+  let msg = isCorrect ? "正解です！" : `残念、不正解です。正解は「${correctText}」です。`;
+  if (q.explanation) msg += ` 解説：${q.explanation}`;
+
+  if (state.mode === "battle") {
+    if (isCorrect) state.playerScore++;
+    updateBattleHeader();
+    state.isPlayerAsking = true;
+  } else if (state.mode === "study") {
+    if (isCorrect) state.studyCorrect++;
+    recordStudyStat(q.genre, isCorrect);
+  }
+
+  document.getElementById("feedback-text").textContent = msg;
+  speak(msg);
+}
+
+function proceedNextTurn() {
+  if (state.mode === "battle") {
+    if (state.playerTurnCount >= state.battleMaxQuestions && state.npcTurnCount >= state.battleMaxQuestions) {
+      finishBattleGame();
+      return;
+    }
+    if (state.isPlayerAsking) {
+      startPlayerAskPhase();
+    } else {
+      startNpcAskPhase();
+    }
+  } else if (state.mode === "study") {
+    if (state.studyMaxQuestions > 0 && state.studyCount >= state.studyMaxQuestions) {
+      finishStudyGame();
+    } else {
+      nextStudyQuestion();
+    }
+  }
+}
+
+function finishBattleGame() {
+  const stats = loadStats();
+  const npcId = state.npc.id;
+  if (!stats.battle[npcId]) {
+    stats.battle[npcId] = { wins: 0, losses: 0, draws: 0, playerCorrect: 0, totalQuestions: 0, difficultyOffset: 0 };
+  }
+
+  const record = stats.battle[npcId];
+  record.playerCorrect += state.playerScore;
+  record.totalQuestions += state.battleMaxQuestions;
+
+  let resultText = "";
+  if (state.playerScore > state.npcScore) {
+    record.wins++;
+    record.difficultyOffset = Math.min(2, (record.difficultyOffset || 0) + 1);
+    resultText = `あなたの勝利です！おめでとうございます！${state.npc.name}は次はもっと手強い問題を用意してくるようです。`;
+  } else if (state.playerScore < state.npcScore) {
+    record.losses++;
+    resultText = `あなたの敗北です…。次はリベンジしましょう！`;
+  } else {
+    record.draws++;
+    resultText = `引き分けです！実力が拮抗しています。`;
+  }
+
+  saveStats(stats);
+
+  showScreen("screen-result");
+  const summary = `対戦終了！ あなた: ${state.playerScore}点 対 ${state.npc.name}: ${state.npcScore}点。 ${resultText}`;
+  document.getElementById("result-summary").textContent = summary;
+  speak(summary);
+}
+
+function recordStudyStat(genreId, isCorrect) {
+  const stats = loadStats();
+  stats.study.totalAnswered++;
+  if (isCorrect) stats.study.totalCorrect++;
+
+  if (!stats.study.byGenre[genreId]) {
+    stats.study.byGenre[genreId] = { answered: 0, correct: 0 };
+  }
+  stats.study.byGenre[genreId].answered++;
+  if (isCorrect) stats.study.byGenre[genreId].correct++;
+
+  saveStats(stats);
+}
+
+function finishStudyGame() {
+  showScreen("screen-result");
+  const rate = state.studyCount > 0 ? Math.round((state.studyCorrect / state.studyCount) * 100) : 0;
+  const summary = `勉強モード終了！ ${state.studyCount}問中 ${state.studyCorrect}問正解（正解率 ${rate}%）でした。成績は自動的に保存されました。`;
+  document.getElementById("result-summary").textContent = summary;
+  speak(summary);
+}
+
+function showStatsScreen() {
+  showScreen("screen-stats");
+  const stats = loadStats();
+
+  const battleContainer = document.getElementById("stats-battle-container");
+  let battleHtml = `<table><thead><tr><th>対戦相手</th><th>勝敗</th><th>あなたの回答正解率</th></tr></thead><tbody>`;
+  let speechSummary = "これまでの成績です。対戦モードでは、";
+
+  NPCS.forEach(npc => {
+    const r = stats.battle[npc.id] || { wins: 0, losses: 0, draws: 0, playerCorrect: 0, totalQuestions: 0 };
+    const rate = r.totalQuestions > 0 ? Math.round((r.playerCorrect / r.totalQuestions) * 100) : 0;
+    battleHtml += `<tr>
+      <td>${npc.name}</td>
+      <td>${r.wins}勝 ${r.losses}敗 ${r.draws}分</td>
+      <td>${rate}% (${r.playerCorrect}/${r.totalQuestions})</td>
+    </tr>`;
+    speechSummary += `${npc.name}に${r.wins}勝${r.losses}敗。`;
+  });
+  battleHtml += `</tbody></table>`;
+  battleContainer.innerHTML = battleHtml;
+
+  const studyContainer = document.getElementById("stats-study-container");
+  const totalRate = stats.study.totalAnswered > 0
+    ? Math.round((stats.study.totalCorrect / stats.study.totalAnswered) * 100)
+    : 0;
+
+  let studyHtml = `<p><strong>トータル正解率: ${totalRate}% (${stats.study.totalCorrect} / ${stats.study.totalAnswered}問)</strong></p>`;
+  studyHtml += `<table><thead><tr><th>ジャンル</th><th>正解数 / 回答数</th><th>正解率</th></tr></thead><tbody>`;
+  speechSummary += `勉強モードのトータル正解率は${totalRate}パーセントです。`;
+
+  Object.entries(GENRES).forEach(([id, name]) => {
+    const g = stats.study.byGenre[id] || { answered: 0, correct: 0 };
+    const gRate = g.answered > 0 ? Math.round((g.correct / g.answered) * 100) : 0;
+    studyHtml += `<tr>
+      <td>${id}. ${name}</td>
+      <td>${g.correct} / ${g.answered}問</td>
+      <td>${gRate}%</td>
+    </tr>`;
+  });
+  studyHtml += `</tbody></table>`;
+  studyContainer.innerHTML = studyHtml;
+
+  speak(speechSummary);
+}
+
+// DOM読み込み完了後に確実に初期化を実行
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
+  </script>
 </body>
 </html>
