@@ -13,6 +13,9 @@
       padding: 20px;
       background-color: #121212;
       color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      min-height: 95vh;
     }
     h1, h2, h3 {
       border-bottom: 1px solid #444;
@@ -54,7 +57,8 @@
     }
     .control-bar {
       background-color: #252525;
-      padding: 10px;
+      padding: 10px 15px;
+      border: 1px solid #3a3a3a;
       border-radius: 5px;
       margin-bottom: 20px;
       display: flex;
@@ -64,7 +68,7 @@
     }
     .status-box {
       background-color: #2a2a2a;
-      padding: 10px;
+      padding: 12px;
       border-left: 4px solid #3498db;
       margin-bottom: 15px;
     }
@@ -82,19 +86,20 @@
 </head>
 <body>
 
-  <!-- 常時表示の音声・BGMコントロールバー -->
-  <header class="control-bar" aria-label="音声とBGMの設定">
-    <button id="toggle-tts-btn" aria-pressed="false">音声読み上げ: オフ</button>
-    <label for="tts-rate">読み上げ速度:</label>
-    <select id="tts-rate">
-      <option value="0.8">遅い (0.8倍)</option>
-      <option value="1.0" selected>普通 (1.0倍)</option>
-      <option value="1.3">速い (1.3倍)</option>
-      <option value="1.6">とても速い (1.6倍)</option>
-    </select>
-    <button id="toggle-bgm-btn" aria-pressed="false">BGM: オフ</button>
-    <button id="replay-speech-btn">直前の文章を再読み上げ</button>
-  </header>
+  <!-- 上部配置スロット（タイトル画面用） -->
+  <div id="top-control-slot">
+    <header id="control-bar" class="control-bar" aria-label="音声とBGMの設定">
+      <button id="toggle-tts-btn" aria-pressed="false">音声読み上げ: オフ</button>
+      <label for="tts-rate">読み上げ速度:</label>
+      <select id="tts-rate">
+        <option value="0.8">遅い (0.8倍)</option>
+        <option value="1.0" selected>普通 (1.0倍)</option>
+        <option value="1.3">速い (1.3倍)</option>
+        <option value="1.6">とても速い (1.6倍)</option>
+      </select>
+      <button id="toggle-bgm-btn" aria-pressed="false">BGM: オフ</button>
+    </header>
+  </div>
 
   <main id="app-container">
     <!-- 1. タイトル画面 -->
@@ -218,11 +223,14 @@
     </section>
   </main>
 
+  <!-- 下部配置スロット（ゲーム開始以降用） -->
+  <div id="bottom-control-slot"></div>
+
   <div id="sr-announcer" aria-live="polite" style="position:absolute; left:-9999px;"></div>
 
   <script>
 // =========================================================================
-// 【ここから問題データ】問題の追加・削除・ジャンル編集はここで行います
+// 【ここから問題・キャラクターデータ】追加・削除はここを編集してください
 // =========================================================================
 
 const GENRES = {
@@ -244,11 +252,39 @@ const NPCS = [
     baseDifficulty: 1
   },
   {
+    id: "npc_chef",
+    name: "ケンタ（旅する料理人）",
+    description: "世界中のグルメや生活の知恵に詳しい陽気な青年。",
+    favoriteGenres: [6, 1],
+    baseDifficulty: 1
+  },
+  {
     id: "npc_artist",
     name: "レン（流浪の芸術家）",
     description: "文学、芸術、音楽や映画に深い造詣を持っています。",
     favoriteGenres: [2, 4],
     baseDifficulty: 2
+  },
+  {
+    id: "npc_idol",
+    name: "ミナミ（クイズ好きアイドル）",
+    description: "芸能・音楽・映画やポップカルチャーなら誰にも負けません。",
+    favoriteGenres: [4, 5],
+    baseDifficulty: 2
+  },
+  {
+    id: "npc_engineer",
+    name: "ソウタ（若き発明家）",
+    description: "科学・自然の知識と論理的思考が武器のエンジニア。",
+    favoriteGenres: [3, 7],
+    baseDifficulty: 2
+  },
+  {
+    id: "npc_librarian",
+    name: "シオリ（古書店の司書）",
+    description: "歴史や文学の膨大な知識を持つ、物静かな読書家。",
+    favoriteGenres: [1, 2],
+    baseDifficulty: 3
   },
   {
     id: "npc_professor",
@@ -268,215 +304,74 @@ const NPCS = [
 
 const QUIZ_DATA = [
   // --- 1: 歴史・地理・社会 ---
-  {
-    genre: 1,
-    difficulty: 1,
-    question: "日本で一番面積が大きい都道府県はどこでしょう？",
-    choices: ["北海道", "岩手県", "福島県", "長野県"],
-    answer: 0,
-    explanation: "北海道の面積は約83,424平方キロメートルで、日本の国土の約22%を占めます。"
-  },
-  {
-    genre: 1,
-    difficulty: 2,
-    question: "1192年（または1185年）に鎌倉幕府を開いた人物は誰でしょう？",
-    choices: ["源義経", "源頼朝", "平清盛", "足利尊氏"],
-    answer: 1,
-    explanation: "源頼朝が征夷大将軍に任命され、鎌倉に幕府を開きました。"
-  },
-  {
-    genre: 1,
-    difficulty: 3,
-    question: "世界で最も長い川はどれでしょう？",
-    choices: ["アマゾン川", "ナイル川", "長江", "ミシシッピ川"],
-    answer: 1,
-    explanation: "アフリカ大陸を流れるナイル川が全長約6,650kmで世界最長とされています。"
-  },
-  {
-    genre: 1,
-    difficulty: 4,
-    question: "西暦79年のヴェスヴィオ火山の噴火によって埋没した古代ローマの都市はどこでしょう？",
-    choices: ["カルタゴ", "ポンペイ", "アレクサンドリア", "コンスタンティノープル"],
-    answer: 1,
-    explanation: "ポンペイは火山灰に埋もれたため、当時の街並みが極めて良好な状態で保存されました。"
-  },
+  { genre: 1, difficulty: 1, question: "日本で一番面積が大きい都道府県はどこでしょう？", choices: ["北海道", "岩手県", "福島県", "長野県"], answer: 0, explanation: "北海道の面積は約83,424平方キロメートルで、日本の国土の約22%を占めます。" },
+  { genre: 1, difficulty: 1, question: "日本の首都はどこでしょう？", choices: ["大阪府", "京都府", "東京都", "神奈川県"], answer: 2, explanation: "日本の首都は東京都です。" },
+  { genre: 1, difficulty: 2, question: "1192年（または1185年）に鎌倉幕府を開いた人物は誰でしょう？", choices: ["源義経", "源頼朝", "平清盛", "足利尊氏"], answer: 1, explanation: "源頼朝が征夷大将軍に任命され、鎌倉に幕府を開きました。" },
+  { genre: 1, difficulty: 2, question: "日本で一番長い川はどれでしょう？", choices: ["利根川", "信濃川", "石狩川", "四万十川"], answer: 1, explanation: "長野県から新潟県へ流れる信濃川が全長367kmで日本最長です。" },
+  { genre: 1, difficulty: 3, question: "世界で最も長い川はどれでしょう？", choices: ["アマゾン川", "ナイル川", "長江", "ミシシッピ川"], answer: 1, explanation: "アフリカ大陸を流れるナイル川が全長約6,650kmで世界最長とされています。" },
+  { genre: 1, difficulty: 4, question: "西暦79年のヴェスヴィオ火山の噴火によって埋没した古代ローマの都市はどこでしょう？", choices: ["カルタゴ", "ポンペイ", "アレクサンドリア", "コンスタンティノープル"], answer: 1, explanation: "ポンペイは火山灰に埋もれたため、当時の街並みが極めて良好な状態で保存されました。" },
 
   // --- 2: 文学・語学・芸術 ---
-  {
-    genre: 2,
-    difficulty: 1,
-    question: "『吾輩は猫である』や『坊っちゃん』を書いた明治時代の作家は誰でしょう？",
-    choices: ["芥川龍之介", "太宰治", "夏目漱石", "森鴎外"],
-    answer: 2,
-    explanation: "夏目漱石の代表作です。"
-  },
-  {
-    genre: 2,
-    difficulty: 2,
-    question: "レオナルド・ダ・ヴィンチが描いた、謎めいた微笑みで有名な絵画は何でしょう？",
-    choices: ["最後の晩餐", "モナ・リザ", "ひまわり", "叫び"],
-    answer: 1,
-    explanation: "パリのルーヴル美術館に所蔵されている『モナ・リザ』です。"
-  },
-  {
-    genre: 2,
-    difficulty: 3,
-    question: "英語で「一石二鳥」を意味することわざに含まれる鳥は何でしょう？",
-    choices: ["カラス", "スズメ", "ハト", "特定の種類はない（birds）"],
-    answer: 3,
-    explanation: "Kill two birds with one stone（1つの石で2羽の鳥を仕留める）と言います。"
-  },
-  {
-    genre: 2,
-    difficulty: 4,
-    question: "紫式部が書いた『源氏物語』は、全部で何帖（巻）から構成されているでしょう？",
-    choices: ["36帖", "48帖", "54帖", "108帖"],
-    answer: 2,
-    explanation: "『源氏物語』は全54帖からなる長編物語です。"
-  },
+  { genre: 2, difficulty: 1, question: "『吾輩は猫である』や『坊っちゃん』を書いた明治時代の作家は誰でしょう？", choices: ["芥川龍之介", "太宰治", "夏目漱石", "森鴎外"], answer: 2, explanation: "夏目漱石の代表作です。" },
+  { genre: 2, difficulty: 1, question: "『走れメロス』や『人間失格』を書いた作家は誰でしょう？", choices: ["川端康成", "太宰治", "三島由紀夫", "宮沢賢治"], answer: 1, explanation: "青森県出身の作家、太宰治の作品です。" },
+  { genre: 2, difficulty: 2, question: "レオナルド・ダ・ヴィンチが描いた、謎めいた微笑みで有名な絵画は何でしょう？", choices: ["最後の晩餐", "モナ・リザ", "ひまわり", "叫び"], answer: 1, explanation: "パリのルーヴル美術館に所蔵されている『モナ・リザ』です。" },
+  { genre: 2, difficulty: 2, question: "『銀河鉄道の夜』や『注文の多い料理店』を書いた作家は誰でしょう？", choices: ["宮沢賢治", "新美南吉", "江戸川乱歩", "小泉八雲"], answer: 0, explanation: "岩手県出身の詩人・童話作家、宮沢賢治の作品です。" },
+  { genre: 2, difficulty: 3, question: "英語で「一石二鳥」を意味することわざに含まれる鳥は何でしょう？", choices: ["カラス", "スズメ", "ハト", "特定の種類はない（birds）"], answer: 3, explanation: "Kill two birds with one stone（1つの石で2羽の鳥を仕留める）と言います。" },
+  { genre: 2, difficulty: 4, question: "紫式部が書いた『源氏物語』は、全部で何帖（巻）から構成されているでしょう？", choices: ["36帖", "48帖", "54帖", "108帖"], answer: 2, explanation: "『源氏物語』は全54帖からなる長編物語です。" },
 
   // --- 3: 科学・自然 ---
-  {
-    genre: 3,
-    difficulty: 1,
-    question: "水の化学式は次のうちどれでしょう？",
-    choices: ["CO2", "H2O", "O2", "NaCl"],
-    answer: 1,
-    explanation: "水素原子2つと酸素原子1つが結びついたH2Oです。"
-  },
-  {
-    genre: 3,
-    difficulty: 2,
-    question: "太陽系の惑星の中で、最も大きい惑星はどれでしょう？",
-    choices: ["地球", "火星", "土星", "木星"],
-    answer: 3,
-    explanation: "木星は太陽系最大の惑星で、直径は地球の約11倍あります。"
-  },
-  {
-    genre: 3,
-    difficulty: 3,
-    question: "植物が光を受けてデンプンなどの栄養分を作る働きを何というでしょう？",
-    choices: ["呼吸", "蒸散", "光合成", "発酵"],
-    answer: 2,
-    explanation: "葉緑体で二酸化炭素と水から養分と酸素を作る光合成です。"
-  },
-  {
-    genre: 3,
-    difficulty: 4,
-    question: "絶対零度は摂氏（℃）で表すと約何度でしょう？",
-    choices: ["マイナス100度", "マイナス273.15度", "マイナス459.67度", "0度"],
-    answer: 1,
-    explanation: "熱力学温度の0ケルビンは、摂氏マイナス273.15度です。"
-  },
+  { genre: 3, difficulty: 1, question: "水の化学式は次のうちどれでしょう？", choices: ["CO2", "H2O", "O2", "NaCl"], answer: 1, explanation: "水素原子2つと酸素原子1つが結びついたH2Oです。" },
+  { genre: 3, difficulty: 1, question: "地球の衛星で、夜空に明るく輝く天体は何でしょう？", choices: ["火星", "金星", "月", "水星"], answer: 2, explanation: "月は地球の唯一の自然衛星です。" },
+  { genre: 3, difficulty: 2, question: "太陽系の惑星の中で、最も大きい惑星はどれでしょう？", choices: ["地球", "火星", "土星", "木星"], answer: 3, explanation: "木星は太陽系最大の惑星で、直径は地球の約11倍あります。" },
+  { genre: 3, difficulty: 2, question: "空気中に最も多く含まれている気体は何でしょう？", choices: ["酸素", "二酸化炭素", "窒素", "アルゴン"], answer: 2, explanation: "空気の約78%は窒素、約21%が酸素です。" },
+  { genre: 3, difficulty: 3, question: "植物が光を受けてデンプンなどの栄養分を作る働きを何というでしょう？", choices: ["呼吸", "蒸散", "光合成", "発酵"], answer: 2, explanation: "葉緑体で二酸化炭素と水から養分と酸素を作る光合成です。" },
+  { genre: 3, difficulty: 4, question: "絶対零度は摂氏（℃）で表すと約何度でしょう？", choices: ["マイナス100度", "マイナス273.15度", "マイナス459.67度", "0度"], answer: 1, explanation: "熱力学温度の0ケルビンは、摂氏マイナス273.15度です。" },
 
   // --- 4: 芸能・音楽・映画 ---
-  {
-    genre: 4,
-    difficulty: 1,
-    question: "オーケストラで指揮者が手に持つ細い棒を何というでしょう？",
-    choices: ["タクト（指揮棒）", "バチ", "ピック", "弓"],
-    answer: 0,
-    explanation: "ドイツ語でタクト（Takt）、英語でバトン（Baton）と呼ばれます。"
-  },
-  {
-    genre: 4,
-    difficulty: 2,
-    question: "映画『となりのトトロ』や『千と千尋の神隠し』を制作したアニメーションスタジオはどこでしょう？",
-    choices: ["スタジオジブリ", "京都アニメーション", "東映アニメーション", "ピクサー"],
-    answer: 0,
-    explanation: "宮崎駿監督らが中心となって設立したスタジオジブリの作品です。"
-  },
-  {
-    genre: 4,
-    difficulty: 3,
-    question: "ベートーヴェンの交響曲第9番の通称は何でしょう？",
-    choices: ["運命", "英雄", "田園", "合唱"],
-    answer: 3,
-    explanation: "第4楽章に独唱と合唱が加わるため『合唱』と呼ばれます。"
-  },
+  { genre: 4, difficulty: 1, question: "オーケストラで指揮者が手に持つ細い棒を何というでしょう？", choices: ["タクト（指揮棒）", "バチ", "ピック", "弓"], answer: 0, explanation: "ドイツ語でタクト（Takt）、英語でバトン（Baton）と呼ばれます。" },
+  { genre: 4, difficulty: 1, question: "ピアノの鍵盤は、標準的なグランドピアノで全部で何鍵あるでしょう？", choices: ["66鍵", "76鍵", "88鍵", "100鍵"], answer: 2, explanation: "白鍵52個、黒鍵36個の合計88鍵です。" },
+  { genre: 4, difficulty: 2, question: "映画『となりのトトロ』や『千と千尋の神隠し』を制作したアニメーションスタジオはどこでしょう？", choices: ["スタジオジブリ", "京都アニメーション", "東映アニメーション", "ピクサー"], answer: 0, explanation: "宮崎駿監督らが中心となって設立したスタジオジブリの作品です。" },
+  { genre: 4, difficulty: 2, question: "「音楽の父」と呼ばれるドイツの作曲家は誰でしょう？", choices: ["モーツァルト", "バッハ", "ショパン", "チャイコフスキー"], answer: 1, explanation: "ヨハン・セバスティアン・バッハは「音楽の父」と称されます。" },
+  { genre: 4, difficulty: 3, question: "ベートーヴェンの交響曲第9番の通称は何でしょう？", choices: ["運命", "英雄", "田園", "合唱"], answer: 3, explanation: "第4楽章に独唱と合唱が加わるため『合唱』と呼ばれます。" },
+  { genre: 4, difficulty: 4, question: "映画界最高の栄誉とされるアカデミー賞の授賞式が行われるアメリカの都市はどこでしょう？", choices: ["ニューヨーク", "ロサンゼルス", "シカゴ", "サンフランシスコ"], answer: 1, explanation: "カリフォルニア州ロサンゼルスのハリウッドで開催されます。" },
 
   // --- 5: アニメ・漫画・ゲーム ---
-  {
-    genre: 5,
-    difficulty: 1,
-    question: "ゲーム『スーパーマリオブラザーズ』で、マリオの双子の弟の名前は何でしょう？",
-    choices: ["ワリオ", "ルイージ", "ヨッシー", "キノピオ"],
-    answer: 1,
-    explanation: "緑色の帽子と服が特徴のルイージです。"
-  },
-  {
-    genre: 5,
-    difficulty: 2,
-    question: "漫画『ドラえもん』で、ドラえもんが最も苦手とする動物は何でしょう？",
-    choices: ["イヌ", "ネコ", "ネズミ", "ヘビ"],
-    answer: 2,
-    explanation: "耳をかじられて以来、ネズミが大の苦手です。"
-  },
-  {
-    genre: 5,
-    difficulty: 3,
-    question: "RPG『ドラゴンクエスト』シリーズで、HPを回復する基本の呪文は何でしょう？",
-    choices: ["メラ", "ホイミ", "ギラ", "ルーラ"],
-    answer: 1,
-    explanation: "ホイミは味方1人のHPを回復する呪文です。"
-  },
+  { genre: 5, difficulty: 1, question: "ゲーム『スーパーマリオブラザーズ』で、マリオの双子の弟の名前は何でしょう？", choices: ["ワリオ", "ルイージ", "ヨッシー", "キノピオ"], answer: 1, explanation: "緑色の帽子と服が特徴のルイージです。" },
+  { genre: 5, difficulty: 1, question: "アニメ『ポケットモンスター』で、主人公サトシの最初のパートナーである電気タイプのポケモンは何でしょう？", choices: ["イーブイ", "ピカチュウ", "ヒトカゲ", "ゼニガメ"], answer: 1, explanation: "サトシの相棒といえばピカチュウです。" },
+  { genre: 5, difficulty: 2, question: "漫画『ドラえもん』で、ドラえもんが最も苦手とする動物は何でしょう？", choices: ["イヌ", "ネコ", "ネズミ", "ヘビ"], answer: 2, explanation: "耳をかじられて以来、ネズミが大の苦手です。" },
+  { genre: 5, difficulty: 2, question: "漫画『ONE PIECE』の主人公モンキー・D・ルフィが食べた悪魔の実は何でしょう？", choices: ["メラメラの実", "ゴムゴムの実", "バラバラの実", "オペオペの実"], answer: 1, explanation: "全身がゴムのように伸びるゴムゴムの実です。" },
+  { genre: 5, difficulty: 3, question: "RPG『ドラゴンクエスト』シリーズで、HPを回復する基本の呪文は何でしょう？", choices: ["メラ", "ホイミ", "ギラ", "ルーラ"], answer: 1, explanation: "ホイミは味方1人のHPを回復する呪文です。" },
+  { genre: 5, difficulty: 4, question: "1983年に任天堂から発売された家庭用ゲーム機「ファミリーコンピュータ」の略称は何でしょう？", choices: ["スーファミ", "ファミコン", "ゲームボーイ", "64"], answer: 1, explanation: "「ファミコン」の愛称で爆発的な人気を博しました。" },
 
   // --- 6: 生活・グルメ・雑学 ---
-  {
-    genre: 6,
-    difficulty: 1,
-    question: "お寿司屋さんで「あがり」と言ったら何を指すでしょう？",
-    choices: ["お茶", "しょうゆ", "ガリ", "お会計"],
-    answer: 0,
-    explanation: "お寿司屋さんではお茶のことを「あがり」と呼びます。"
-  },
-  {
-    genre: 6,
-    difficulty: 2,
-    question: "トマトの原産地はどこでしょう？",
-    choices: ["イタリア", "日本", "南アメリカのアンデス高原", "エジプト"],
-    answer: 2,
-    explanation: "イタリア料理のイメージが強いですが、原産は南米のアンデス地方です。"
-  },
-  {
-    genre: 6,
-    difficulty: 3,
-    question: "1円玉の重さはちょうど何グラムでしょう？",
-    choices: ["1グラム", "2グラム", "3グラム", "5グラム"],
-    answer: 0,
-    explanation: "アルミニウム製の1円玉は、1枚ちょうど1グラムに作られています。"
-  },
+  { genre: 6, difficulty: 1, question: "お寿司屋さんで「あがり」と言ったら何を指すでしょう？", choices: ["お茶", "しょうゆ", "ガリ", "お会計"], answer: 0, explanation: "お寿司屋さんではお茶のことを「あがり」と呼びます。" },
+  { genre: 6, difficulty: 1, question: "日本の伝統的な調味料「さしすせそ」の「さ」は何でしょう？", choices: ["酒", "砂糖", "山椒", "サラダ油"], answer: 1, explanation: "砂糖・塩・酢・醤油・味噌の頭文字です。" },
+  { genre: 6, difficulty: 2, question: "トマトの原産地はどこでしょう？", choices: ["イタリア", "日本", "南アメリカのアンデス高原", "エジプト"], answer: 2, explanation: "イタリア料理のイメージが強いですが、原産は南米のアンデス地方です。" },
+  { genre: 6, difficulty: 2, question: "お寿司屋さんで、薄切りにした生姜の甘酢漬けを何と呼ぶでしょう？", choices: ["ガリ", "ムラサキ", "ギョク", "トロ"], answer: 0, explanation: "食べるときの食感から「ガリ」と呼ばれます。" },
+  { genre: 6, difficulty: 3, question: "1円玉の重さはちょうど何グラムでしょう？", choices: ["1グラム", "2グラム", "3グラム", "5グラム"], answer: 0, explanation: "アルミニウム製の1円玉は、1枚ちょうど1グラムに作られています。" },
+  { genre: 6, difficulty: 4, question: "豆腐を作る際、豆乳を固めるために使われる凝固剤は何でしょう？", choices: ["重曹", "にがり", "みりん", "片栗粉"], answer: 1, explanation: "海水から塩を作るときに残る「にがり（塩化マグネシウムなど）」が使われます。" },
 
   // --- 7: その他 ---
-  {
-    genre: 7,
-    difficulty: 1,
-    question: "トランプのカードはジョーカーを除くと全部で何枚あるでしょう？",
-    choices: ["48枚", "50枚", "52枚", "54枚"],
-    answer: 2,
-    explanation: "4つのマーク×13枚で合計52枚です。"
-  },
-  {
-    genre: 7,
-    difficulty: 2,
-    question: "オリンピックは何年に一度開催されるでしょう？",
-    choices: ["2年", "3年", "4年", "5年"],
-    answer: 2,
-    explanation: "夏季・冬季ともにそれぞれ4年に1度開催されます。"
-  }
+  { genre: 7, difficulty: 1, question: "トランプのカードはジョーカーを除くと全部で何枚あるでしょう？", choices: ["48枚", "50枚", "52枚", "54枚"], answer: 2, explanation: "4つのマーク×13枚で合計52枚です。" },
+  { genre: 7, difficulty: 1, question: "1年の中で一番昼の時間が長い日を何というでしょう？", choices: ["春分の日", "夏至", "秋分の日", "冬至"], answer: 1, explanation: "夏至（6月21日頃）は1年で最も昼が長くなります。" },
+  { genre: 7, difficulty: 2, question: "オリンピックは何年に一度開催されるでしょう？", choices: ["2年", "3年", "4年", "5年"], answer: 2, explanation: "夏季・冬季ともにそれぞれ4年に1度開催されます。" },
+  { genre: 7, difficulty: 2, question: "将棋の駒は、王将・玉将を含めて全部で何種類あるでしょう？", choices: ["6種類", "7種類", "8種類", "9種類"], answer: 2, explanation: "王将・飛車・角行・金将・銀将・桂馬・香車・歩兵の8種類です。" },
+  { genre: 7, difficulty: 3, question: "サッカーの試合で、1チームあたりピッチに立てる選手は何人でしょう？", choices: ["9人", "10人", "11人", "12人"], answer: 2, explanation: "ゴールキーパーを含めて11人です。" },
+  { genre: 7, difficulty: 4, question: "モールス信号で「SOS」を表す符号の組み合わせはどれでしょう？", choices: ["・・・ ーーー ・・・", "ーーー ・・・ ーーー", "・ー・ ー・ー ・ー・", "・・・ ・・・ ・・・"], answer: 0, explanation: "短点3つ（S）、長点3つ（O）、短点3つ（S）の組み合わせです。" }
 ];
 
 // =========================================================================
-// 【ここまで問題データ】以下はゲーム本体ロジックです
+// 【ここまで問題・キャラクターデータ】以下はゲーム本体ロジックです
 // =========================================================================
 
 const state = {
   ttsEnabled: false,
   ttsRate: 1.0,
-  lastSpokenText: "",
   bgmEnabled: false,
-  bgmInterval: null,
+  bgmTimer: null,
+  currentBgmScene: "title", // 'title' | 'lobby' | 'study' | 'battle' | 'result'
   audioCtx: null,
+
   mode: null,
   npc: null,
   battleMaxQuestions: 5,
@@ -486,11 +381,13 @@ const state = {
   npcScore: 0,
   isPlayerAsking: true,
   currentBattleDifficulty: 1,
+
   studyGenre: "all",
   studyDifficulty: "1",
   studyMaxQuestions: 5,
   studyCount: 0,
   studyCorrect: 0,
+
   currentQuestion: null,
   usedQuestionIndices: new Set()
 };
@@ -514,8 +411,8 @@ function saveStats(stats) {
   } catch (e) {}
 }
 
+// --- 音声読み上げ ---
 function speak(text, interrupt = true) {
-  state.lastSpokenText = text;
   const sr = document.getElementById("sr-announcer");
   if (sr) {
     sr.textContent = "";
@@ -530,6 +427,100 @@ function speak(text, interrupt = true) {
   window.speechSynthesis.speak(uttr);
 }
 
+// --- 効果音（Web Audio API） ---
+function ensureAudioContext() {
+  if (!state.audioCtx) {
+    state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (state.audioCtx.state === "suspended") {
+    state.audioCtx.resume();
+  }
+}
+
+function playSeCorrect() {
+  ensureAudioContext();
+  const now = state.audioCtx.currentTime;
+  // ピンポン♪（高いシ → 高いミ）
+  [987.77, 1318.51].forEach((freq, idx) => {
+    const osc = state.audioCtx.createOscillator();
+    const gain = state.audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+    gain.gain.setValueAtTime(0.12, now + idx * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.45);
+    osc.connect(gain);
+    gain.connect(state.audioCtx.destination);
+    osc.start(now + idx * 0.14);
+    osc.stop(now + idx * 0.14 + 0.48);
+  });
+}
+
+function playSeWrong() {
+  ensureAudioContext();
+  const now = state.audioCtx.currentTime;
+  // ブブー（低いノコギリ波を2回）
+  [146.83, 138.59].forEach((freq, idx) => {
+    const osc = state.audioCtx.createOscillator();
+    const gain = state.audioCtx.createGain();
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(freq, now + idx * 0.18);
+    gain.gain.setValueAtTime(0.09, now + idx * 0.18);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.18 + 0.25);
+    osc.connect(gain);
+    gain.connect(state.audioCtx.destination);
+    osc.start(now + idx * 0.18);
+    osc.stop(now + idx * 0.18 + 0.28);
+  });
+}
+
+// --- シーン別BGM（5種類） ---
+const BGM_THEMES = {
+  // 1. タイトル画面：「探求のはじまり」（躍動感と楽しさ・明るい上昇アルペジオ）
+  title: {
+    tempo: 360,
+    wave: "triangle",
+    vol: 0.035,
+    notes: [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 392.00, 293.66, 349.23, 440.00, 587.33, 523.25, 440.00, 392.00, 329.63]
+  },
+  // 2. モード選択画面：「ロビー」（ジャズ調・7th/9thの落ち着いたラウンジ和音）
+  lobby: {
+    tempo: 720,
+    wave: "sine",
+    vol: 0.03,
+    notes: [220.00, 261.63, 329.63, 392.00, 293.66, 349.23, 440.00, 523.25, 196.00, 246.94, 349.23, 440.00, 261.63, 329.63, 392.00, 493.88]
+  },
+  // 3. 勉強モード出題中：「未知の探究」（軽快でワクワク感・ドキドキ感）
+  study: {
+    tempo: 420,
+    wave: "sine",
+    vol: 0.032,
+    notes: [329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 349.23, 440.00, 329.63, 392.00, 493.88, 587.33, 523.25, 493.88, 440.00, 392.00]
+  },
+  // 4. 対戦モード出題中：「駆け引き」（緊張・静寂・鼓動・マイナー調のスリリングな旋律）
+  battle: {
+    tempo: 340,
+    wave: "triangle",
+    vol: 0.035,
+    notes: [146.83, 146.83, 220.00, 0, 155.56, 146.83, 174.61, 0, 130.81, 130.81, 196.00, 0, 138.59, 146.83, 220.00, 0]
+  },
+  // 5. クイズ終了時：「ひとときの休息」（温かく穏やかなテンポ）
+  result: {
+    tempo: 850,
+    wave: "sine",
+    vol: 0.035,
+    notes: [261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 261.63]
+  }
+};
+
+function setBgmScene(sceneName) {
+  if (state.currentBgmScene === sceneName) return;
+  state.currentBgmScene = sceneName;
+  if (state.bgmEnabled) {
+    stopBgm();
+    startBgm();
+  }
+}
+
 function toggleBgm() {
   state.bgmEnabled = !state.bgmEnabled;
   const btn = document.getElementById("toggle-bgm-btn");
@@ -540,38 +531,45 @@ function toggleBgm() {
 }
 
 function startBgm() {
-  if (!state.audioCtx) {
-    state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  }
-  if (state.audioCtx.state === "suspended") state.audioCtx.resume();
-  if (state.bgmInterval) return;
+  ensureAudioContext();
+  if (state.bgmTimer) return;
 
-  const notes = [261.63, 329.63, 392.00, 493.88, 392.00, 329.63];
+  const theme = BGM_THEMES[state.currentBgmScene] || BGM_THEMES.title;
   let step = 0;
 
-  state.bgmInterval = setInterval(() => {
+  const playStep = () => {
     if (!state.bgmEnabled) return;
-    const osc = state.audioCtx.createOscillator();
-    const gain = state.audioCtx.createGain();
-    osc.type = "sine";
-    osc.frequency.value = notes[step % notes.length];
-    gain.gain.setValueAtTime(0.03, state.audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.0001, state.audioCtx.currentTime + 0.8);
-    osc.connect(gain);
-    gain.connect(state.audioCtx.destination);
-    osc.start();
-    osc.stop(state.audioCtx.currentTime + 0.85);
+    const freq = theme.notes[step % theme.notes.length];
+    if (freq > 0) {
+      const osc = state.audioCtx.createOscillator();
+      const gain = state.audioCtx.createGain();
+      osc.type = theme.wave;
+      osc.frequency.value = freq;
+
+      const dur = (theme.tempo / 1000) * 0.9;
+      gain.gain.setValueAtTime(theme.vol, state.audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, state.audioCtx.currentTime + dur);
+
+      osc.connect(gain);
+      gain.connect(state.audioCtx.destination);
+      osc.start();
+      osc.stop(state.audioCtx.currentTime + dur + 0.02);
+    }
     step++;
-  }, 900);
+  };
+
+  playStep();
+  state.bgmTimer = setInterval(playStep, theme.tempo);
 }
 
 function stopBgm() {
-  if (state.bgmInterval) {
-    clearInterval(state.bgmInterval);
-    state.bgmInterval = null;
+  if (state.bgmTimer) {
+    clearInterval(state.bgmTimer);
+    state.bgmTimer = null;
   }
 }
 
+// --- 画面切り替え ＆ コントロールバー配置変更 ---
 function showScreen(screenId) {
   const screens = [
     "screen-title",
@@ -585,6 +583,13 @@ function showScreen(screenId) {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById(screenId).classList.remove("hidden");
+
+  // タイトル画面のみ上部、それ以外は画面下部にコントロールバーを移動
+  const controlBar = document.getElementById("control-bar");
+  const targetSlot = (screenId === "screen-title")
+    ? document.getElementById("top-control-slot")
+    : document.getElementById("bottom-control-slot");
+  targetSlot.appendChild(controlBar);
 }
 
 function initApp() {
@@ -606,9 +611,6 @@ function initApp() {
   });
 
   document.getElementById("toggle-bgm-btn").addEventListener("click", toggleBgm);
-  document.getElementById("replay-speech-btn").addEventListener("click", () => {
-    if (state.lastSpokenText) speak(state.lastSpokenText);
-  });
 
   document.getElementById("btn-mode-battle").addEventListener("click", openBattleSetup);
   document.getElementById("btn-mode-study").addEventListener("click", openStudySetup);
@@ -616,6 +618,7 @@ function initApp() {
 
   document.querySelectorAll(".btn-back-title").forEach(btn => {
     btn.addEventListener("click", () => {
+      setBgmScene("title");
       showScreen("screen-title");
       speak("タイトル画面に戻りました。対戦モード、勉強モード、成績を見るから選択してください。");
     });
@@ -641,6 +644,7 @@ function initApp() {
     if (state.mode === "study" && state.studyMaxQuestions === 0 && state.studyCount > 0) {
       finishStudyGame();
     } else {
+      setBgmScene("title");
       showScreen("screen-title");
       speak("ゲームを中断してタイトル画面に戻りました。");
     }
@@ -678,6 +682,7 @@ function updateNpcDescription() {
 }
 
 function openBattleSetup() {
+  setBgmScene("lobby");
   showScreen("screen-battle-setup");
   updateNpcDescription();
 }
@@ -693,6 +698,7 @@ function initGenreSelect() {
 }
 
 function openStudySetup() {
+  setBgmScene("lobby");
   showScreen("screen-study-setup");
   speak("勉強モードの設定です。ジャンル、難易度、出題数を選んで開始してください。");
 }
@@ -739,6 +745,7 @@ function startBattleGame() {
   const npcStat = stats.battle[npcId] || { difficultyOffset: 0 };
   state.currentBattleDifficulty = Math.min(4, Math.max(1, state.npc.baseDifficulty + (npcStat.difficultyOffset || 0)));
 
+  setBgmScene("battle");
   showScreen("screen-game");
   updateBattleHeader();
   startPlayerAskPhase();
@@ -794,9 +801,11 @@ function resolveNpcAnswer(q) {
 
   let msg = "";
   if (isNpcCorrect) {
+    playSeCorrect();
     state.npcScore++;
     msg = `${state.npc.name}の回答：「${correctText}」……正解！相手に1点入りました。`;
   } else {
+    playSeWrong();
     msg = `${state.npc.name}は不正解でした！正解は「${correctText}」です。`;
   }
   if (q.explanation) msg += ` 解説：${q.explanation}`;
@@ -826,6 +835,7 @@ function startNpcAskPhase() {
 }
 
 function handlePlayerPass() {
+  playSeWrong();
   const q = state.currentQuestion;
   const correctText = q.choices[q.answer];
 
@@ -845,6 +855,7 @@ function handlePlayerPass() {
 }
 
 function handlePlayerSurrender() {
+  playSeWrong();
   const stats = loadStats();
   const npcId = state.npc.id;
   if (!stats.battle[npcId]) {
@@ -854,6 +865,7 @@ function handlePlayerSurrender() {
   stats.battle[npcId].difficultyOffset = Math.max(-2, (stats.battle[npcId].difficultyOffset || 0) - 1);
   saveStats(stats);
 
+  setBgmScene("result");
   showScreen("screen-result");
   const msg = `「参った」を選択しました。今回の対戦はあなたの降参（負け）となります。しかし、${state.npc.name}はあなたの実力を考慮し、次回の対戦ではもう少し簡単な問題を出してくれるようになりました。`;
   document.getElementById("result-summary").textContent = msg;
@@ -869,6 +881,7 @@ function startStudyGame() {
   state.studyCorrect = 0;
   state.usedQuestionIndices.clear();
 
+  setBgmScene("study");
   showScreen("screen-game");
   nextStudyQuestion();
 }
@@ -921,6 +934,12 @@ function handleAnswerSubmit(selectedIndex) {
   const q = state.currentQuestion;
   const isCorrect = selectedIndex === q.answer;
   const correctText = q.choices[q.answer];
+
+  if (isCorrect) {
+    playSeCorrect();
+  } else {
+    playSeWrong();
+  }
 
   document.getElementById("answer-area").classList.add("hidden");
   const feedbackArea = document.getElementById("feedback-area");
@@ -988,6 +1007,7 @@ function finishBattleGame() {
 
   saveStats(stats);
 
+  setBgmScene("result");
   showScreen("screen-result");
   const summary = `対戦終了！ あなた: ${state.playerScore}点 対 ${state.npc.name}: ${state.npcScore}点。 ${resultText}`;
   document.getElementById("result-summary").textContent = summary;
@@ -1009,6 +1029,7 @@ function recordStudyStat(genreId, isCorrect) {
 }
 
 function finishStudyGame() {
+  setBgmScene("result");
   showScreen("screen-result");
   const rate = state.studyCount > 0 ? Math.round((state.studyCorrect / state.studyCount) * 100) : 0;
   const summary = `勉強モード終了！ ${state.studyCount}問中 ${state.studyCorrect}問正解（正解率 ${rate}%）でした。成績は自動的に保存されました。`;
@@ -1017,6 +1038,7 @@ function finishStudyGame() {
 }
 
 function showStatsScreen() {
+  setBgmScene("lobby");
   showScreen("screen-stats");
   const stats = loadStats();
 
@@ -1061,7 +1083,6 @@ function showStatsScreen() {
   speak(speechSummary);
 }
 
-// DOM読み込み完了後に確実に初期化を実行
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initApp);
 } else {
