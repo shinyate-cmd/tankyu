@@ -303,61 +303,89 @@ const NPCS = [
 ];
 
 const QUIZ_DATA = [
-  // --- 1: 歴史・地理・社会 ---
+  // --- 1: 歴史・地理・社会（全10問） ---
   { genre: 1, difficulty: 1, question: "日本で一番面積が大きい都道府県はどこでしょう？", choices: ["北海道", "岩手県", "福島県", "長野県"], answer: 0, explanation: "北海道の面積は約83,424平方キロメートルで、日本の国土の約22%を占めます。" },
   { genre: 1, difficulty: 1, question: "日本の首都はどこでしょう？", choices: ["大阪府", "京都府", "東京都", "神奈川県"], answer: 2, explanation: "日本の首都は東京都です。" },
+  { genre: 1, difficulty: 1, question: "日本で一番高い山は何でしょう？", choices: ["北岳", "富士山", "阿蘇山", "槍ヶ岳"], answer: 1, explanation: "静岡県と山梨県にまたがる富士山は標高3,776メートルです。" },
   { genre: 1, difficulty: 2, question: "1192年（または1185年）に鎌倉幕府を開いた人物は誰でしょう？", choices: ["源義経", "源頼朝", "平清盛", "足利尊氏"], answer: 1, explanation: "源頼朝が征夷大将軍に任命され、鎌倉に幕府を開きました。" },
   { genre: 1, difficulty: 2, question: "日本で一番長い川はどれでしょう？", choices: ["利根川", "信濃川", "石狩川", "四万十川"], answer: 1, explanation: "長野県から新潟県へ流れる信濃川が全長367kmで日本最長です。" },
+  { genre: 1, difficulty: 2, question: "江戸幕府を開いた戦国武将は誰でしょう？", choices: ["織田信長", "豊臣秀吉", "徳川家康", "武田信玄"], answer: 2, explanation: "1603年に徳川家康が征夷大将軍に任じられ、江戸幕府を開きました。" },
   { genre: 1, difficulty: 3, question: "世界で最も長い川はどれでしょう？", choices: ["アマゾン川", "ナイル川", "長江", "ミシシッピ川"], answer: 1, explanation: "アフリカ大陸を流れるナイル川が全長約6,650kmで世界最長とされています。" },
+  { genre: 1, difficulty: 3, question: "1867年に江戸幕府15代将軍・徳川慶喜が政権を朝廷に返上した出来事を何というでしょう？", choices: ["王政復古", "大政奉還", "廃藩置県", "版籍奉還"], answer: 1, explanation: "京都の二条城で徳川慶喜が大政奉還を行いました。" },
   { genre: 1, difficulty: 4, question: "西暦79年のヴェスヴィオ火山の噴火によって埋没した古代ローマの都市はどこでしょう？", choices: ["カルタゴ", "ポンペイ", "アレクサンドリア", "コンスタンティノープル"], answer: 1, explanation: "ポンペイは火山灰に埋もれたため、当時の街並みが極めて良好な状態で保存されました。" },
+  { genre: 1, difficulty: 4, question: "日本で初めて元号が定められた「大化の改新」が始まった西暦は何年でしょう？", choices: ["593年", "645年", "710年", "794年"], answer: 1, explanation: "645年（大化元年）に中大兄皇子と中臣鎌足らが蘇我氏を倒し、政治改革を始めました。" },
 
-  // --- 2: 文学・語学・芸術 ---
+  // --- 2: 文学・語学・芸術（全10問） ---
   { genre: 2, difficulty: 1, question: "『吾輩は猫である』や『坊っちゃん』を書いた明治時代の作家は誰でしょう？", choices: ["芥川龍之介", "太宰治", "夏目漱石", "森鴎外"], answer: 2, explanation: "夏目漱石の代表作です。" },
   { genre: 2, difficulty: 1, question: "『走れメロス』や『人間失格』を書いた作家は誰でしょう？", choices: ["川端康成", "太宰治", "三島由紀夫", "宮沢賢治"], answer: 1, explanation: "青森県出身の作家、太宰治の作品です。" },
+  { genre: 2, difficulty: 1, question: "日本の伝統的な短い詩で、「五・七・五」の17音で詠まれるものは何でしょう？", choices: ["短歌", "俳句", "都々逸", "漢詩"], answer: 1, explanation: "俳句は五・七・五の17音、短歌は五・七・五・七・七の31音です。" },
   { genre: 2, difficulty: 2, question: "レオナルド・ダ・ヴィンチが描いた、謎めいた微笑みで有名な絵画は何でしょう？", choices: ["最後の晩餐", "モナ・リザ", "ひまわり", "叫び"], answer: 1, explanation: "パリのルーヴル美術館に所蔵されている『モナ・リザ』です。" },
   { genre: 2, difficulty: 2, question: "『銀河鉄道の夜』や『注文の多い料理店』を書いた作家は誰でしょう？", choices: ["宮沢賢治", "新美南吉", "江戸川乱歩", "小泉八雲"], answer: 0, explanation: "岩手県出身の詩人・童話作家、宮沢賢治の作品です。" },
+  { genre: 2, difficulty: 2, question: "江戸時代の俳人・松尾芭蕉が東北や北陸を旅して書いた紀行文は何でしょう？", choices: ["徒然草", "枕草子", "おくのほそ道", "方丈記"], answer: 2, explanation: "『おくのほそ道』には「夏草や兵どもが夢の跡」などの名句が収められています。" },
   { genre: 2, difficulty: 3, question: "英語で「一石二鳥」を意味することわざに含まれる鳥は何でしょう？", choices: ["カラス", "スズメ", "ハト", "特定の種類はない（birds）"], answer: 3, explanation: "Kill two birds with one stone（1つの石で2羽の鳥を仕留める）と言います。" },
+  { genre: 2, difficulty: 3, question: "『ひまわり』や『星月夜』などの作品で知られるオランダ出身の画家は誰でしょう？", choices: ["クロード・モネ", "フィンセント・ファン・ゴッホ", "パブロ・ピカソ", "ルノワール"], answer: 1, explanation: "情熱的な筆致と鮮やかな色彩で知られるポスト印象派の画家ゴッホです。" },
   { genre: 2, difficulty: 4, question: "紫式部が書いた『源氏物語』は、全部で何帖（巻）から構成されているでしょう？", choices: ["36帖", "48帖", "54帖", "108帖"], answer: 2, explanation: "『源氏物語』は全54帖からなる長編物語です。" },
+  { genre: 2, difficulty: 4, question: "日本人として初めてノーベル文学賞を受賞した小説家は誰でしょう？", choices: ["大江健三郎", "川端康成", "谷崎潤一郎", "三島由紀夫"], answer: 1, explanation: "1968年に『伊豆の踊子』『雪国』などの作者である川端康成が受賞しました。" },
 
-  // --- 3: 科学・自然 ---
+  // --- 3: 科学・自然（全10問） ---
   { genre: 3, difficulty: 1, question: "水の化学式は次のうちどれでしょう？", choices: ["CO2", "H2O", "O2", "NaCl"], answer: 1, explanation: "水素原子2つと酸素原子1つが結びついたH2Oです。" },
   { genre: 3, difficulty: 1, question: "地球の衛星で、夜空に明るく輝く天体は何でしょう？", choices: ["火星", "金星", "月", "水星"], answer: 2, explanation: "月は地球の唯一の自然衛星です。" },
+  { genre: 3, difficulty: 1, question: "磁石のN極とS極を近づけるとどうなるでしょう？", choices: ["引き合う", "反発し合う", "何も起こらない", "回転する"], answer: 0, explanation: "異なる極（NとS）は引き合い、同じ極同士は反発します。" },
   { genre: 3, difficulty: 2, question: "太陽系の惑星の中で、最も大きい惑星はどれでしょう？", choices: ["地球", "火星", "土星", "木星"], answer: 3, explanation: "木星は太陽系最大の惑星で、直径は地球の約11倍あります。" },
   { genre: 3, difficulty: 2, question: "空気中に最も多く含まれている気体は何でしょう？", choices: ["酸素", "二酸化炭素", "窒素", "アルゴン"], answer: 2, explanation: "空気の約78%は窒素、約21%が酸素です。" },
+  { genre: 3, difficulty: 2, question: "音が空気中を伝わる速さ（音速）は、1秒間に約何メートルでしょう？", choices: ["約34メートル", "約340メートル", "約3,400メートル", "約30万キロメートル"], answer: 1, explanation: "気温15℃の空気中では秒速約340メートルで伝わります。" },
   { genre: 3, difficulty: 3, question: "植物が光を受けてデンプンなどの栄養分を作る働きを何というでしょう？", choices: ["呼吸", "蒸散", "光合成", "発酵"], answer: 2, explanation: "葉緑体で二酸化炭素と水から養分と酸素を作る光合成です。" },
+  { genre: 3, difficulty: 3, question: "元素記号「Au」で表される金属は何でしょう？", choices: ["銀", "銅", "金", "アルミニウム"], answer: 2, explanation: "ラテン語のAurumに由来し、元素記号Auは「金」を表します。" },
   { genre: 3, difficulty: 4, question: "絶対零度は摂氏（℃）で表すと約何度でしょう？", choices: ["マイナス100度", "マイナス273.15度", "マイナス459.67度", "0度"], answer: 1, explanation: "熱力学温度の0ケルビンは、摂氏マイナス273.15度です。" },
+  { genre: 3, difficulty: 4, question: "光が1年間に進む距離を単位とした、天文学で使われる長さの単位は何でしょう？", choices: ["天文単位", "光年", "パーセク", "メガヘルツ"], answer: 1, explanation: "1光年は約9兆4600億キロメートルに相当します。" },
 
-  // --- 4: 芸能・音楽・映画 ---
+  // --- 4: 芸能・音楽・映画（全10問） ---
   { genre: 4, difficulty: 1, question: "オーケストラで指揮者が手に持つ細い棒を何というでしょう？", choices: ["タクト（指揮棒）", "バチ", "ピック", "弓"], answer: 0, explanation: "ドイツ語でタクト（Takt）、英語でバトン（Baton）と呼ばれます。" },
   { genre: 4, difficulty: 1, question: "ピアノの鍵盤は、標準的なグランドピアノで全部で何鍵あるでしょう？", choices: ["66鍵", "76鍵", "88鍵", "100鍵"], answer: 2, explanation: "白鍵52個、黒鍵36個の合計88鍵です。" },
+  { genre: 4, difficulty: 1, question: "ドレミファソラシドの音階で、「ド」を英語の音名で表すと何でしょう？", choices: ["A", "B", "C", "D"], answer: 2, explanation: "ラがA、シがB、ドがCに対応します。" },
   { genre: 4, difficulty: 2, question: "映画『となりのトトロ』や『千と千尋の神隠し』を制作したアニメーションスタジオはどこでしょう？", choices: ["スタジオジブリ", "京都アニメーション", "東映アニメーション", "ピクサー"], answer: 0, explanation: "宮崎駿監督らが中心となって設立したスタジオジブリの作品です。" },
   { genre: 4, difficulty: 2, question: "「音楽の父」と呼ばれるドイツの作曲家は誰でしょう？", choices: ["モーツァルト", "バッハ", "ショパン", "チャイコフスキー"], answer: 1, explanation: "ヨハン・セバスティアン・バッハは「音楽の父」と称されます。" },
+  { genre: 4, difficulty: 2, question: "弦楽器のバイオリンには、通常何本の弦が張られているでしょう？", choices: ["3本", "4本", "5本", "6本"], answer: 1, explanation: "低い方からG・D・A・Eの4本の弦が張られています。" },
   { genre: 4, difficulty: 3, question: "ベートーヴェンの交響曲第9番の通称は何でしょう？", choices: ["運命", "英雄", "田園", "合唱"], answer: 3, explanation: "第4楽章に独唱と合唱が加わるため『合唱』と呼ばれます。" },
+  { genre: 4, difficulty: 3, question: "『白鳥の湖』や『くるみ割り人形』などのバレエ音楽を作曲したロシアの作曲家は誰でしょう？", choices: ["ラフマニノフ", "チャイコフスキー", "プロコフィエフ", "ストラヴィンスキー"], answer: 1, explanation: "ピョートル・チャイコフスキーの三大バレエ音楽として有名です。" },
   { genre: 4, difficulty: 4, question: "映画界最高の栄誉とされるアカデミー賞の授賞式が行われるアメリカの都市はどこでしょう？", choices: ["ニューヨーク", "ロサンゼルス", "シカゴ", "サンフランシスコ"], answer: 1, explanation: "カリフォルニア州ロサンゼルスのハリウッドで開催されます。" },
+  { genre: 4, difficulty: 4, question: "世界三大映画祭とは、カンヌ国際映画祭、ヴェネツィア国際映画祭と、あと一つはどこでしょう？", choices: ["東京国際映画祭", "ベルリン国際映画祭", "トロント国際映画祭", "サンダンス映画祭"], answer: 1, explanation: "フランスのカンヌ、イタリアのヴェネツィア、ドイツのベルリンが世界三大映画祭です。" },
 
-  // --- 5: アニメ・漫画・ゲーム ---
+  // --- 5: アニメ・漫画・ゲーム（全10問） ---
   { genre: 5, difficulty: 1, question: "ゲーム『スーパーマリオブラザーズ』で、マリオの双子の弟の名前は何でしょう？", choices: ["ワリオ", "ルイージ", "ヨッシー", "キノピオ"], answer: 1, explanation: "緑色の帽子と服が特徴のルイージです。" },
   { genre: 5, difficulty: 1, question: "アニメ『ポケットモンスター』で、主人公サトシの最初のパートナーである電気タイプのポケモンは何でしょう？", choices: ["イーブイ", "ピカチュウ", "ヒトカゲ", "ゼニガメ"], answer: 1, explanation: "サトシの相棒といえばピカチュウです。" },
+  { genre: 5, difficulty: 1, question: "アニメ『サザエさん』で、サザエさんの弟の名前は何でしょう？", choices: ["タラオ", "カツオ", "マスオ", "ノリスケ"], answer: 1, explanation: "磯野カツオはサザエさんの弟、ワカメは妹です。" },
   { genre: 5, difficulty: 2, question: "漫画『ドラえもん』で、ドラえもんが最も苦手とする動物は何でしょう？", choices: ["イヌ", "ネコ", "ネズミ", "ヘビ"], answer: 2, explanation: "耳をかじられて以来、ネズミが大の苦手です。" },
   { genre: 5, difficulty: 2, question: "漫画『ONE PIECE』の主人公モンキー・D・ルフィが食べた悪魔の実は何でしょう？", choices: ["メラメラの実", "ゴムゴムの実", "バラバラの実", "オペオペの実"], answer: 1, explanation: "全身がゴムのように伸びるゴムゴムの実です。" },
+  { genre: 5, difficulty: 2, question: "ゲーム『ゼルダの伝説』シリーズで、緑の服を着た主人公の少年の名前は何でしょう？", choices: ["ゼルダ", "リンク", "ガノン", "チンクル"], answer: 1, explanation: "ゼルダはお姫様の名前で、主人公はリンクです。" },
   { genre: 5, difficulty: 3, question: "RPG『ドラゴンクエスト』シリーズで、HPを回復する基本の呪文は何でしょう？", choices: ["メラ", "ホイミ", "ギラ", "ルーラ"], answer: 1, explanation: "ホイミは味方1人のHPを回復する呪文です。" },
+  { genre: 5, difficulty: 3, question: "漫画『名探偵コナン』で、江戸川コナンが変声機を使って推理を披露する際によく眠らせる探偵は誰でしょう？", choices: ["阿笠博士", "毛利小五郎", "目暮警部", "服部平次"], answer: 1, explanation: "「眠りの小五郎」として有名になります。" },
   { genre: 5, difficulty: 4, question: "1983年に任天堂から発売された家庭用ゲーム機「ファミリーコンピュータ」の略称は何でしょう？", choices: ["スーファミ", "ファミコン", "ゲームボーイ", "64"], answer: 1, explanation: "「ファミコン」の愛称で爆発的な人気を博しました。" },
+  { genre: 5, difficulty: 4, question: "手塚治虫の代表作『鉄腕アトム』で、アトムの動力源として胸に内蔵されているものは何でしょう？", choices: ["太陽光パネル", "原子力エンジン", "永久電池", "蒸気機関"], answer: 1, explanation: "10万馬力の原子力エンジンを搭載したロボット少年として描かれました。" },
 
-  // --- 6: 生活・グルメ・雑学 ---
+  // --- 6: 生活・グルメ・雑学（全10問） ---
   { genre: 6, difficulty: 1, question: "お寿司屋さんで「あがり」と言ったら何を指すでしょう？", choices: ["お茶", "しょうゆ", "ガリ", "お会計"], answer: 0, explanation: "お寿司屋さんではお茶のことを「あがり」と呼びます。" },
   { genre: 6, difficulty: 1, question: "日本の伝統的な調味料「さしすせそ」の「さ」は何でしょう？", choices: ["酒", "砂糖", "山椒", "サラダ油"], answer: 1, explanation: "砂糖・塩・酢・醤油・味噌の頭文字です。" },
+  { genre: 6, difficulty: 1, question: "「朝ごはん」のことを、少し丁寧な言葉で何というでしょう？", choices: ["昼食", "朝食", "夕食", "夜食"], answer: 1, explanation: "朝の食事は朝食（ちょうしょく）と言います。" },
   { genre: 6, difficulty: 2, question: "トマトの原産地はどこでしょう？", choices: ["イタリア", "日本", "南アメリカのアンデス高原", "エジプト"], answer: 2, explanation: "イタリア料理のイメージが強いですが、原産は南米のアンデス地方です。" },
   { genre: 6, difficulty: 2, question: "お寿司屋さんで、薄切りにした生姜の甘酢漬けを何と呼ぶでしょう？", choices: ["ガリ", "ムラサキ", "ギョク", "トロ"], answer: 0, explanation: "食べるときの食感から「ガリ」と呼ばれます。" },
+  { genre: 6, difficulty: 2, question: "スイカやメロンは何科の植物に分類されるでしょう？", choices: ["バラ科", "ウリ科", "ナス科", "ミカン科"], answer: 1, explanation: "キュウリやカボチャと同じウリ科の植物です。" },
   { genre: 6, difficulty: 3, question: "1円玉の重さはちょうど何グラムでしょう？", choices: ["1グラム", "2グラム", "3グラム", "5グラム"], answer: 0, explanation: "アルミニウム製の1円玉は、1枚ちょうど1グラムに作られています。" },
+  { genre: 6, difficulty: 3, question: "パスタの茹で加減を表すイタリア語で、「歯ごたえが残る硬さ」を意味する言葉は何でしょう？", choices: ["アルデンテ", "ドルチェ", "エスプレッソ", "カプチーノ"], answer: 0, explanation: "イタリア語で「歯に」という意味のアルデンテです。" },
   { genre: 6, difficulty: 4, question: "豆腐を作る際、豆乳を固めるために使われる凝固剤は何でしょう？", choices: ["重曹", "にがり", "みりん", "片栗粉"], answer: 1, explanation: "海水から塩を作るときに残る「にがり（塩化マグネシウムなど）」が使われます。" },
+  { genre: 6, difficulty: 4, question: "日本郵便の郵便番号は、現在全部で何桁の数字で構成されているでしょう？", choices: ["5桁", "6桁", "7桁", "8桁"], answer: 2, explanation: "1998年から3桁＋4桁の合計7桁になりました。" },
 
-  // --- 7: その他 ---
+  // --- 7: その他（全10問） ---
   { genre: 7, difficulty: 1, question: "トランプのカードはジョーカーを除くと全部で何枚あるでしょう？", choices: ["48枚", "50枚", "52枚", "54枚"], answer: 2, explanation: "4つのマーク×13枚で合計52枚です。" },
   { genre: 7, difficulty: 1, question: "1年の中で一番昼の時間が長い日を何というでしょう？", choices: ["春分の日", "夏至", "秋分の日", "冬至"], answer: 1, explanation: "夏至（6月21日頃）は1年で最も昼が長くなります。" },
+  { genre: 7, difficulty: 1, question: "一般的なサイコロの「1」の面の反対側にある数字は何でしょう？", choices: ["2", "4", "5", "6"], answer: 3, explanation: "サイコロの向かい合う面の数字を足すと必ず7になります。" },
   { genre: 7, difficulty: 2, question: "オリンピックは何年に一度開催されるでしょう？", choices: ["2年", "3年", "4年", "5年"], answer: 2, explanation: "夏季・冬季ともにそれぞれ4年に1度開催されます。" },
   { genre: 7, difficulty: 2, question: "将棋の駒は、王将・玉将を含めて全部で何種類あるでしょう？", choices: ["6種類", "7種類", "8種類", "9種類"], answer: 2, explanation: "王将・飛車・角行・金将・銀将・桂馬・香車・歩兵の8種類です。" },
+  { genre: 7, difficulty: 2, question: "干支（十二支）の最初に来る動物は何でしょう？", choices: ["ウシ（丑）", "トラ（寅）", "ネズミ（子）", "ウサギ（卯）"], answer: 2, explanation: "子・丑・寅・卯…の順で、最初はネズミ（子）です。" },
   { genre: 7, difficulty: 3, question: "サッカーの試合で、1チームあたりピッチに立てる選手は何人でしょう？", choices: ["9人", "10人", "11人", "12人"], answer: 2, explanation: "ゴールキーパーを含めて11人です。" },
-  { genre: 7, difficulty: 4, question: "モールス信号で「SOS」を表す符号の組み合わせはどれでしょう？", choices: ["・・・ ーーー ・・・", "ーーー ・・・ ーーー", "・ー・ ー・ー ・ー・", "・・・ ・・・ ・・・"], answer: 0, explanation: "短点3つ（S）、長点3つ（O）、短点3つ（S）の組み合わせです。" }
+  { genre: 7, difficulty: 3, question: "囲碁の碁盤の目は、縦と横にそれぞれ何本の線が引かれているでしょう？", choices: ["15路", "17路", "19路", "21路"], answer: 2, explanation: "標準的な碁盤は縦19本×横19本の19路盤です。" },
+  { genre: 7, difficulty: 4, question: "モールス信号で「SOS」を表す符号の組み合わせはどれでしょう？", choices: ["・・・ ーーー ・・・", "ーーー ・・・ ーーー", "・ー・ ー・ー ・ー・", "・・・ ・・・ ・・・"], answer: 0, explanation: "短点3つ（S）、長点3つ（O）、短点3つ（S）の組み合わせです。" },
+  { genre: 7, difficulty: 4, question: "星座の「オリオン座」で、特に明るく輝く1等星はベテルギウスとあと一つは何でしょう？", choices: ["シリウス", "リゲル", "アルタイル", "スピカ"], answer: 1, explanation: "赤い超巨星ベテルギウスと、青白い超巨星リゲルが有名です。" }
 ];
 
 // =========================================================================
@@ -370,6 +398,7 @@ const state = {
   bgmEnabled: false,
   bgmTimer: null,
   currentBgmScene: "title", // 'title' | 'lobby' | 'study' | 'battle' | 'result'
+  activeBgmPattern: null,
   audioCtx: null,
 
   mode: null,
@@ -427,7 +456,7 @@ function speak(text, interrupt = true) {
   window.speechSynthesis.speak(uttr);
 }
 
-// --- 効果音（Web Audio API） ---
+// --- オーディオ＆シンセサイザー基盤 (Web Audio API) ---
 function ensureAudioContext() {
   if (!state.audioCtx) {
     state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -437,10 +466,10 @@ function ensureAudioContext() {
   }
 }
 
+// 効果音：正解（ピンポン♪）
 function playSeCorrect() {
   ensureAudioContext();
   const now = state.audioCtx.currentTime;
-  // ピンポン♪（高いシ → 高いミ）
   [987.77, 1318.51].forEach((freq, idx) => {
     const osc = state.audioCtx.createOscillator();
     const gain = state.audioCtx.createGain();
@@ -455,10 +484,10 @@ function playSeCorrect() {
   });
 }
 
+// 効果音：不正解（ブブー）
 function playSeWrong() {
   ensureAudioContext();
   const now = state.audioCtx.currentTime;
-  // ブブー（低いノコギリ波を2回）
   [146.83, 138.59].forEach((freq, idx) => {
     const osc = state.audioCtx.createOscillator();
     const gain = state.audioCtx.createGain();
@@ -473,48 +502,216 @@ function playSeWrong() {
   });
 }
 
-// --- シーン別BGM（5種類） ---
-const BGM_THEMES = {
-  // 1. タイトル画面：「探求のはじまり」（躍動感と楽しさ・明るい上昇アルペジオ）
-  title: {
-    tempo: 360,
-    wave: "triangle",
-    vol: 0.035,
-    notes: [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 392.00, 293.66, 349.23, 440.00, 587.33, 523.25, 440.00, 392.00, 329.63]
-  },
-  // 2. モード選択画面：「ロビー」（ジャズ調・7th/9thの落ち着いたラウンジ和音）
-  lobby: {
-    tempo: 720,
-    wave: "sine",
-    vol: 0.03,
-    notes: [220.00, 261.63, 329.63, 392.00, 293.66, 349.23, 440.00, 523.25, 196.00, 246.94, 349.23, 440.00, 261.63, 329.63, 392.00, 493.88]
-  },
-  // 3. 勉強モード出題中：「未知の探究」（軽快でワクワク感・ドキドキ感）
-  study: {
-    tempo: 420,
-    wave: "sine",
-    vol: 0.032,
-    notes: [329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 349.23, 440.00, 329.63, 392.00, 493.88, 587.33, 523.25, 493.88, 440.00, 392.00]
-  },
-  // 4. 対戦モード出題中：「駆け引き」（緊張・静寂・鼓動・マイナー調のスリリングな旋律）
-  battle: {
-    tempo: 340,
-    wave: "triangle",
-    vol: 0.035,
-    notes: [146.83, 146.83, 220.00, 0, 155.56, 146.83, 174.61, 0, 130.81, 130.81, 196.00, 0, 138.59, 146.83, 220.00, 0]
-  },
-  // 5. クイズ終了時：「ひとときの休息」（温かく穏やかなテンポ）
-  result: {
-    tempo: 850,
-    wave: "sine",
-    vol: 0.035,
-    notes: [261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 261.63]
-  }
-};
+// 楽器音色別シンセ発音関数
+function playSynthVoice(freq, duration, instrument = "lead", volume = 0.035) {
+  if (!freq || freq <= 0) return;
+  const ctx = state.audioCtx;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
 
-function setBgmScene(sceneName) {
-  if (state.currentBgmScene === sceneName) return;
+  if (instrument === "sax") {
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(freq, now);
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(freq * 3.2, now);
+
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    lfo.frequency.value = 5.2;
+    lfoGain.gain.setValueAtTime(0, now);
+    lfoGain.gain.linearRampToValueAtTime(4.5, now + duration * 0.4);
+    lfo.connect(lfoGain);
+    lfoGain.connect(osc.frequency);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(volume, now + 0.08);
+    gain.gain.setValueAtTime(volume * 0.85, now + duration * 0.75);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+
+    lfo.start(now);
+    osc.start(now);
+    lfo.stop(now + duration + 0.02);
+    osc.stop(now + duration + 0.02);
+
+  } else if (instrument === "piano") {
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(volume, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.4);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration * 1.45);
+
+  } else if (instrument === "bass") {
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(volume, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.95);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration);
+
+  } else {
+    osc.type = instrument === "strings" ? "triangle" : "sine";
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(volume, now + 0.05);
+    gain.gain.setValueAtTime(volume * 0.9, now + duration * 0.6);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.25);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration * 1.3);
+  }
+}
+
+// --- シーン別BGMパターン生成（起承転結・ランダムメロディ対応） ---
+function buildBgmPattern(sceneName) {
+  const generateRandomMelody = (scale, length, restChance = 0.2, holdChance = 0.25) => {
+    const seq = [];
+    let prevIdx = Math.floor(scale.length / 2);
+    for (let i = 0; i < length; i++) {
+      if (i > 0 && Math.random() < holdChance && seq[i - 1].freq > 0) {
+        seq.push({ freq: 0, durMult: 0, isHold: true });
+      } else if (Math.random() < restChance) {
+        seq.push({ freq: 0, durMult: 1 });
+      } else {
+        const stepMove = Math.floor(Math.random() * 5) - 2;
+        prevIdx = Math.max(0, Math.min(scale.length - 1, prevIdx + stepMove));
+        seq.push({ freq: scale[prevIdx], durMult: 1.5 });
+      }
+    }
+    for (let i = 0; i < seq.length; i++) {
+      if (seq[i].freq > 0) {
+        let extra = 0;
+        while (i + 1 + extra < seq.length && seq[i + 1 + extra].isHold) {
+          extra++;
+        }
+        seq[i].durMult += extra;
+      }
+    }
+    return seq;
+  };
+
+  if (sceneName === "title") {
+    const melody = [
+      { f: 261.63, d: 2 }, { f: 0, d: 0 }, { f: 329.63, d: 2 }, { f: 0, d: 0 },
+      { f: 392.00, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 }, { f: 329.63, d: 1 },
+      { f: 349.23, d: 2 }, { f: 0, d: 0 }, { f: 440.00, d: 2 }, { f: 0, d: 0 },
+      { f: 392.00, d: 2 }, { f: 0, d: 0 }, { f: 493.88, d: 2 }, { f: 0, d: 0 },
+      { f: 523.25, d: 2 }, { f: 0, d: 0 }, { f: 587.33, d: 2 }, { f: 0, d: 0 },
+      { f: 659.25, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 }, { f: 587.33, d: 1 },
+      { f: 659.25, d: 2 }, { f: 0, d: 0 }, { f: 783.99, d: 2 }, { f: 0, d: 0 },
+      { f: 659.25, d: 1.5 }, { f: 587.33, d: 1.5 }, { f: 523.25, d: 3 }, { f: 0, d: 0 }
+    ];
+    const bass = [
+      130.81, 0, 196.00, 0, 130.81, 0, 196.00, 0,
+      174.61, 0, 220.00, 0, 196.00, 0, 246.94, 0,
+      220.00, 0, 261.63, 0, 174.61, 0, 220.00, 0,
+      196.00, 0, 246.94, 0, 130.81, 0, 196.00, 0
+    ];
+    return {
+      tempo: 420,
+      leadInst: "strings",
+      leadVol: 0.04,
+      bassInst: "piano",
+      bassVol: 0.025,
+      melody: melody.map(m => ({ freq: m.f, durMult: m.d })),
+      bass: bass
+    };
+  }
+
+  if (sceneName === "lobby") {
+    const jazzPianoChords = [
+      261.63, 329.63, 493.88, 587.33,
+      220.00, 261.63, 392.00, 493.88,
+      293.66, 349.23, 523.25, 659.25,
+      196.00, 349.23, 493.88, 659.25
+    ];
+    const saxScale = [329.63, 392.00, 440.00, 466.16, 493.88, 523.25, 587.33, 659.25];
+    return {
+      tempo: 520,
+      leadInst: "sax",
+      leadVol: 0.026,
+      bassInst: "piano",
+      bassVol: 0.028,
+      melody: generateRandomMelody(saxScale, 16, 0.25, 0.45),
+      bass: jazzPianoChords
+    };
+  }
+
+  if (sceneName === "study") {
+    const fixedBass = [
+      130.81, 196.00, 261.63, 196.00,
+      146.83, 220.00, 293.66, 220.00,
+      164.81, 246.94, 329.63, 246.94,
+      174.61, 261.63, 349.23, 293.66
+    ];
+    const studyScale = [392.00, 440.00, 493.88, 523.25, 587.33, 659.25, 739.99, 783.99];
+    return {
+      tempo: 380,
+      leadInst: "lead",
+      leadVol: 0.032,
+      bassInst: "bass",
+      bassVol: 0.03,
+      melody: generateRandomMelody(studyScale, 16, 0.2, 0.3),
+      bass: fixedBass
+    };
+  }
+
+  if (sceneName === "battle") {
+    const fixedBass = [
+      146.83, 146.83, 220.00, 146.83,
+      174.61, 174.61, 261.63, 174.61,
+      130.81, 130.81, 196.00, 130.81,
+      164.81, 196.00, 220.00, 261.63
+    ];
+    const battleScale = [293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25, 587.33];
+    return {
+      tempo: 310,
+      leadInst: "strings",
+      leadVol: 0.035,
+      bassInst: "bass",
+      bassVol: 0.035,
+      melody: generateRandomMelody(battleScale, 16, 0.15, 0.2),
+      bass: fixedBass
+    };
+  }
+
+  const fixedBass = [
+    130.81, 196.00, 261.63, 196.00,
+    98.00,  196.00, 246.94, 196.00,
+    110.00, 164.81, 220.00, 164.81,
+    87.31,  174.61, 220.00, 196.00
+  ];
+  const restScale = [329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+  return {
+    tempo: 620,
+    leadInst: "piano",
+    leadVol: 0.032,
+    bassInst: "bass",
+    bassVol: 0.025,
+    melody: generateRandomMelody(restScale, 16, 0.25, 0.45),
+    bass: fixedBass
+  };
+}
+
+function setBgmScene(sceneName, forceRegenerate = false) {
+  if (!forceRegenerate && state.currentBgmScene === sceneName && state.activeBgmPattern) {
+    return;
+  }
   state.currentBgmScene = sceneName;
+  state.activeBgmPattern = buildBgmPattern(sceneName);
   if (state.bgmEnabled) {
     stopBgm();
     startBgm();
@@ -526,40 +723,44 @@ function toggleBgm() {
   const btn = document.getElementById("toggle-bgm-btn");
   btn.textContent = `BGM: ${state.bgmEnabled ? "オン" : "オフ"}`;
   btn.setAttribute("aria-pressed", state.bgmEnabled);
-  if (state.bgmEnabled) startBgm();
-  else stopBgm();
+  if (state.bgmEnabled) {
+    if (!state.activeBgmPattern) {
+      state.activeBgmPattern = buildBgmPattern(state.currentBgmScene);
+    }
+    startBgm();
+  } else {
+    stopBgm();
+  }
 }
 
 function startBgm() {
   ensureAudioContext();
   if (state.bgmTimer) return;
 
-  const theme = BGM_THEMES[state.currentBgmScene] || BGM_THEMES.title;
+  const pattern = state.activeBgmPattern || buildBgmPattern(state.currentBgmScene);
   let step = 0;
 
   const playStep = () => {
     if (!state.bgmEnabled) return;
-    const freq = theme.notes[step % theme.notes.length];
-    if (freq > 0) {
-      const osc = state.audioCtx.createOscillator();
-      const gain = state.audioCtx.createGain();
-      osc.type = theme.wave;
-      osc.frequency.value = freq;
+    const len = pattern.bass.length;
+    const idx = step % len;
+    const beatSec = pattern.tempo / 1000;
 
-      const dur = (theme.tempo / 1000) * 0.9;
-      gain.gain.setValueAtTime(theme.vol, state.audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, state.audioCtx.currentTime + dur);
-
-      osc.connect(gain);
-      gain.connect(state.audioCtx.destination);
-      osc.start();
-      osc.stop(state.audioCtx.currentTime + dur + 0.02);
+    const bassFreq = pattern.bass[idx];
+    if (bassFreq > 0) {
+      playSynthVoice(bassFreq, beatSec * 1.1, pattern.bassInst, pattern.bassVol);
     }
+
+    const note = pattern.melody[idx];
+    if (note && note.freq > 0) {
+      playSynthVoice(note.freq, beatSec * (note.durMult || 1.2), pattern.leadInst, pattern.leadVol);
+    }
+
     step++;
   };
 
   playStep();
-  state.bgmTimer = setInterval(playStep, theme.tempo);
+  state.bgmTimer = setInterval(playStep, pattern.tempo);
 }
 
 function stopBgm() {
@@ -584,7 +785,6 @@ function showScreen(screenId) {
   });
   document.getElementById(screenId).classList.remove("hidden");
 
-  // タイトル画面のみ上部、それ以外は画面下部にコントロールバーを移動
   const controlBar = document.getElementById("control-bar");
   const targetSlot = (screenId === "screen-title")
     ? document.getElementById("top-control-slot")
@@ -593,6 +793,8 @@ function showScreen(screenId) {
 }
 
 function initApp() {
+  state.activeBgmPattern = buildBgmPattern("title");
+
   const ttsBtn = document.getElementById("toggle-tts-btn");
   ttsBtn.addEventListener("click", () => {
     state.ttsEnabled = !state.ttsEnabled;
@@ -682,7 +884,7 @@ function updateNpcDescription() {
 }
 
 function openBattleSetup() {
-  setBgmScene("lobby");
+  setBgmScene("lobby", true);
   showScreen("screen-battle-setup");
   updateNpcDescription();
 }
@@ -698,7 +900,7 @@ function initGenreSelect() {
 }
 
 function openStudySetup() {
-  setBgmScene("lobby");
+  setBgmScene("lobby", true);
   showScreen("screen-study-setup");
   speak("勉強モードの設定です。ジャンル、難易度、出題数を選んで開始してください。");
 }
@@ -745,7 +947,7 @@ function startBattleGame() {
   const npcStat = stats.battle[npcId] || { difficultyOffset: 0 };
   state.currentBattleDifficulty = Math.min(4, Math.max(1, state.npc.baseDifficulty + (npcStat.difficultyOffset || 0)));
 
-  setBgmScene("battle");
+  setBgmScene("battle", true);
   showScreen("screen-game");
   updateBattleHeader();
   startPlayerAskPhase();
@@ -865,7 +1067,7 @@ function handlePlayerSurrender() {
   stats.battle[npcId].difficultyOffset = Math.max(-2, (stats.battle[npcId].difficultyOffset || 0) - 1);
   saveStats(stats);
 
-  setBgmScene("result");
+  setBgmScene("result", true);
   showScreen("screen-result");
   const msg = `「参った」を選択しました。今回の対戦はあなたの降参（負け）となります。しかし、${state.npc.name}はあなたの実力を考慮し、次回の対戦ではもう少し簡単な問題を出してくれるようになりました。`;
   document.getElementById("result-summary").textContent = msg;
@@ -881,7 +1083,7 @@ function startStudyGame() {
   state.studyCorrect = 0;
   state.usedQuestionIndices.clear();
 
-  setBgmScene("study");
+  setBgmScene("study", true);
   showScreen("screen-game");
   nextStudyQuestion();
 }
@@ -1007,7 +1209,7 @@ function finishBattleGame() {
 
   saveStats(stats);
 
-  setBgmScene("result");
+  setBgmScene("result", true);
   showScreen("screen-result");
   const summary = `対戦終了！ あなた: ${state.playerScore}点 対 ${state.npc.name}: ${state.npcScore}点。 ${resultText}`;
   document.getElementById("result-summary").textContent = summary;
@@ -1029,7 +1231,7 @@ function recordStudyStat(genreId, isCorrect) {
 }
 
 function finishStudyGame() {
-  setBgmScene("result");
+  setBgmScene("result", true);
   showScreen("screen-result");
   const rate = state.studyCount > 0 ? Math.round((state.studyCorrect / state.studyCount) * 100) : 0;
   const summary = `勉強モード終了！ ${state.studyCount}問中 ${state.studyCorrect}問正解（正解率 ${rate}%）でした。成績は自動的に保存されました。`;
@@ -1038,7 +1240,7 @@ function finishStudyGame() {
 }
 
 function showStatsScreen() {
-  setBgmScene("lobby");
+  setBgmScene("lobby", true);
   showScreen("screen-stats");
   const stats = loadStats();
 
