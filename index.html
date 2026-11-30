@@ -540,16 +540,54 @@ function playSynthVoice(freq, duration, instrument = "lead", volume = 0.035) {
     lfo.stop(now + duration + 0.02);
     osc.stop(now + duration + 0.02);
 
+  } else if (instrument === "moonriver_lead") {
+    // 「ムーンリバー」風：温かく歌うような伸びやかな音色（サイン波＋わずかなビブラートと長い余韻）
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now);
+
+    const osc2 = ctx.createOscillator();
+    const gain2 = ctx.createGain();
+    osc2.type = "triangle";
+    osc2.frequency.setValueAtTime(freq, now);
+    gain2.gain.setValueAtTime(volume * 0.25, now);
+    gain2.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.15);
+
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    lfo.frequency.value = 4.6;
+    lfoGain.gain.setValueAtTime(0, now);
+    lfoGain.gain.linearRampToValueAtTime(3.0, now + Math.min(0.6, duration * 0.4));
+    lfo.connect(lfoGain);
+    lfoGain.connect(osc.frequency);
+    lfoGain.connect(osc2.frequency);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(volume, now + 0.14);
+    gain.gain.setValueAtTime(volume * 0.9, now + duration * 0.8);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.2);
+
+    osc.connect(gain);
+    osc2.connect(gain2);
+    gain.connect(ctx.destination);
+    gain2.connect(ctx.destination);
+
+    lfo.start(now);
+    osc.start(now);
+    osc2.start(now);
+    lfo.stop(now + duration * 1.25);
+    osc.stop(now + duration * 1.25);
+    osc2.stop(now + duration * 1.25);
+
   } else if (instrument === "piano") {
     osc.type = "triangle";
     osc.frequency.setValueAtTime(freq, now);
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(volume, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.4);
+    gain.gain.linearRampToValueAtTime(volume, now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.8);
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start(now);
-    osc.stop(now + duration * 1.45);
+    osc.stop(now + duration * 1.85);
 
   } else if (instrument === "bass") {
     osc.type = "sine";
@@ -604,29 +642,95 @@ function buildBgmPattern(sceneName) {
   };
 
   if (sceneName === "title") {
-    const melody = [
-      { f: 261.63, d: 2 }, { f: 0, d: 0 }, { f: 329.63, d: 2 }, { f: 0, d: 0 },
-      { f: 392.00, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 }, { f: 329.63, d: 1 },
-      { f: 349.23, d: 2 }, { f: 0, d: 0 }, { f: 440.00, d: 2 }, { f: 0, d: 0 },
-      { f: 392.00, d: 2 }, { f: 0, d: 0 }, { f: 493.88, d: 2 }, { f: 0, d: 0 },
-      { f: 523.25, d: 2 }, { f: 0, d: 0 }, { f: 587.33, d: 2 }, { f: 0, d: 0 },
-      { f: 659.25, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 }, { f: 587.33, d: 1 },
-      { f: 659.25, d: 2 }, { f: 0, d: 0 }, { f: 783.99, d: 2 }, { f: 0, d: 0 },
-      { f: 659.25, d: 1.5 }, { f: 587.33, d: 1.5 }, { f: 523.25, d: 3 }, { f: 0, d: 0 }
+    // タイトル画面：「探求のはじまり」
+    // 『ムーンリバー』のようなゆったりとした3拍子（ワルツ）の伸びやかな旋律（全84拍 ≒ 約44秒）
+    // f: 周波数, d: 伸ばす拍数（0は前の音を継続）
+    const rawMelody = [
+      // 【起】1〜8小節（24拍）：静かに大きく跳躍し、川の流れのように伸びやかに歌い出す
+      { f: 392.00, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       // 1: ソーーー (3拍)
+      { f: 587.33, d: 2 }, { f: 0, d: 0 }, { f: 523.25, d: 1 },  // 2: レーー・ド (跳躍から優しく降りる)
+      { f: 493.88, d: 1.5 }, { f: 440.00, d: 0.5 }, { f: 392.00, d: 1 }, // 3: シ・ラ・ソ
+      { f: 440.00, d: 2 }, { f: 0, d: 0 }, { f: 392.00, d: 1 },  // 4: ラーー・ソ
+      { f: 329.63, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       // 5: ミーーー (3拍)
+      { f: 587.33, d: 2 }, { f: 0, d: 0 }, { f: 523.25, d: 1 },  // 6: レーー・ド
+      { f: 493.88, d: 1.5 }, { f: 440.00, d: 0.5 }, { f: 392.00, d: 1 }, // 7: シ・ラ・ソ
+      { f: 440.00, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       // 8: ラーーー (3拍)
+
+      // 【承】9〜16小節（24拍）：未知の世界へ一歩踏み出し、心が少しずつ高鳴る
+      { f: 392.00, d: 1 }, { f: 493.88, d: 1 }, { f: 587.33, d: 1 }, // 9: ソ・シ・レ
+      { f: 659.25, d: 2 }, { f: 0, d: 0 }, { f: 587.33, d: 1 },  // 10: ミーー・レ
+      { f: 523.25, d: 2 }, { f: 0, d: 0 }, { f: 493.88, d: 1 },  // 11: ドーー・シ
+      { f: 440.00, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       // 12: ラーーー
+      { f: 349.23, d: 1 }, { f: 440.00, d: 1 }, { f: 523.25, d: 1 }, // 13: ファ・ラ・ド
+      { f: 587.33, d: 2 }, { f: 0, d: 0 }, { f: 523.25, d: 1 },  // 14: レーー・ド
+      { f: 493.88, d: 2 }, { f: 0, d: 0 }, { f: 440.00, d: 1 },  // 15: シーー・ラ
+      { f: 493.88, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       // 16: シーーー
+
+      // 【転】17〜20小節（12拍）：少し切なくドラマチックな広がり（ブリッジ）
+      { f: 659.25, d: 2 }, { f: 0, d: 0 }, { f: 587.33, d: 1 },  // 17: ミーー・レ
+      { f: 523.25, d: 2 }, { f: 0, d: 0 }, { f: 659.25, d: 1 },  // 18: ドーー・ミ
+      { f: 587.33, d: 2 }, { f: 0, d: 0 }, { f: 493.88, d: 1 },  // 19: レーー・シ
+      { f: 440.00, d: 2 }, { f: 0, d: 0 }, { f: 493.88, d: 1 },  // 20: ラーー・シ
+
+      // 【結・サビ】21〜28小節（24拍）：最も伸びやかで温かいクライマックスから静かな着地へ
+      { f: 523.25, d: 2 }, { f: 0, d: 0 }, { f: 659.25, d: 1 },  // 21: ドーー・ミ
+      { f: 783.99, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       // 22: 高いソーーー (最高音で伸びる)
+      { f: 659.25, d: 2 }, { f: 0, d: 0 }, { f: 587.33, d: 1 },  // 23: ミーー・レ
+      { f: 523.25, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       // 24: ドーーー
+      { f: 440.00, d: 2 }, { f: 0, d: 0 }, { f: 523.25, d: 1 },  // 25: ラーー・ド
+      { f: 493.88, d: 2 }, { f: 0, d: 0 }, { f: 440.00, d: 1 },  // 26: シーー・ラ
+      { f: 392.00, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       // 27: ソーーー
+      { f: 392.00, d: 2 }, { f: 0, d: 0 }, { f: 0, d: 0 }        // 28: (余韻のブレス)
     ];
-    const bass = [
-      130.81, 0, 196.00, 0, 130.81, 0, 196.00, 0,
-      174.61, 0, 220.00, 0, 196.00, 0, 246.94, 0,
-      220.00, 0, 261.63, 0, 174.61, 0, 220.00, 0,
-      196.00, 0, 246.94, 0, 130.81, 0, 196.00, 0
+
+    // 3拍子のワルツ伴奏（1小節ごとに「低音 → 和音1 → 和音2」）計28小節＝84拍
+    const waltzChords = [
+      // 起 (8小節)
+      [130.81, 196.00, 246.94], // Cmaj7
+      [110.00, 164.81, 220.00], // Am
+      [87.31,  174.61, 220.00], // F
+      [130.81, 196.00, 261.63], // C
+      [87.31,  174.61, 220.00], // F
+      [130.81, 196.00, 261.63], // C
+      [146.83, 220.00, 261.63], // Dm7
+      [98.00,  196.00, 246.94], // G
+      // 承 (8小節)
+      [164.81, 246.94, 293.66], // Em7
+      [110.00, 164.81, 220.00], // Am
+      [146.83, 220.00, 261.63], // Dm7
+      [98.00,  196.00, 246.94], // G
+      [174.61, 220.00, 261.63], // Fmaj7
+      [164.81, 196.00, 246.94], // Em
+      [146.83, 174.61, 220.00], // Dm
+      [98.00,  174.61, 246.94], // G7
+      // 転 (4小節)
+      [110.00, 164.81, 246.94], // Am9
+      [146.83, 220.00, 293.66], // Dm
+      [98.00,  196.00, 246.94], // G
+      [164.81, 207.65, 246.94], // E7 (ドラマチックな転調感)
+      // 結・サビ (8小節)
+      [110.00, 164.81, 220.00], // Am
+      [174.61, 220.00, 261.63], // F
+      [130.81, 196.00, 246.94], // Cmaj7
+      [110.00, 164.81, 220.00], // Am
+      [146.83, 174.61, 220.00], // Dm
+      [98.00,  174.61, 246.94], // G7
+      [130.81, 196.00, 246.94], // Cmaj7
+      [130.81, 196.00, 261.63]  // C (着地)
     ];
+
+    const bass = [];
+    waltzChords.forEach(chord => {
+      bass.push(chord[0], chord[1], chord[2]);
+    });
+
     return {
-      tempo: 420,
-      leadInst: "strings",
-      leadVol: 0.04,
+      tempo: 520, // 1拍 = 0.52秒 × 84拍 ≒ 43.7秒のゆったりワルツ
+      leadInst: "moonriver_lead",
+      leadVol: 0.042,
       bassInst: "piano",
-      bassVol: 0.025,
-      melody: melody.map(m => ({ freq: m.f, durMult: m.d })),
+      bassVol: 0.022,
+      melody: rawMelody.map(m => ({ freq: m.f, durMult: m.d })),
       bass: bass
     };
   }
