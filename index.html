@@ -400,10 +400,133 @@ const BASE_QUIZ_DATA = [
 // 【4. 追加用問題データブロック】ここに新しい問題を1問ずつ足してください
 // =========================================================================
 const EXTRA_QUIZ_DATA = [
-  // 追加例（不要なら削除または書き換えてください）:
-  // { genre: 1, difficulty: 1, question: "三重県の県庁所在地はどこでしょう？", choices: ["津市", "四日市市", "伊勢市", "松阪市"], answer: 0, explanation: "三重県の県庁所在地は津市です。" },
-];
+  // 1: 歴史・地理・社会（4問）
+  { genre: 1, difficulty: 1, question: "日本で一番西にある都道府県はどこでしょう？", choices: ["長崎県", "沖縄県", "鹿児島県", "佐賀県"], answer: 1, explanation: "与那国島がある沖縄県が日本最西端です。" },
+  { genre: 1, difficulty: 2, question: "「律令」や「荘園」などを学ぶ歴史の時代区分はどれでしょう？", choices: ["奈良・平安時代", "江戸時代", "明治時代", "大正時代"], answer: 0, explanation: "律令制や荘園制は奈良時代から平安時代にかけて発展しました。" },
+  { genre: 1, difficulty: 3, question: "世界で最も面積が大きい国はどこでしょう？", choices: ["カナダ", "中国", "アメリカ", "ロシア"], answer: 3, explanation: "国土面積は約1,700万平方キロメートルでロシアが世界最大です。" },
+  { genre: 1, difficulty: 4, question: "1549年に鹿児島へ来てキリスト教を伝えたイエズス会の宣教師は誰でしょう？", choices: ["ルイス・フロイス", "フランシスコ・ザビエル", "アレッサンドロ・ヴァリニャーノ", "ガスパル・ヴィレラ"], answer: 1, explanation: "フランシスコ・ザビエルが1549年に鹿児島に上陸しました。" },
 
+  // 2: 文学・語学・芸術（4問）
+  { genre: 2, difficulty: 1, question: "「春はあけぼの」で始まる随筆は何でしょう？", choices: ["徒然草", "枕草子", "方丈記", "更級日記"], answer: 1, explanation: "清少納言が書いた『枕草子』の冒頭です。" },
+  { genre: 2, difficulty: 2, question: "「つれづれなるままに」で始まる随筆を書いた人物は誰でしょう？", choices: ["鴨長明", "吉田兼好", "紫式部", "和泉式部"], answer: 1, explanation: "鎌倉時代末期の吉田兼好が書いた『徒然草』です。" },
+  { genre: 2, difficulty: 3, question: "英語で「図書館」を表す単語はどれでしょう？", choices: ["laboratory", "library", "lecture", "liberty"], answer: 1, explanation: "library（ライブラリー）は図書館を意味します。" },
+  { genre: 2, difficulty: 4, question: "『羅生門』や『蜘蛛の糸』を書いた大正時代の作家は誰でしょう？", choices: ["芥川龍之介", "有島武郎", "志賀直哉", "武者小路実篤"], answer: 0, explanation: "多くの短編小説を残した芥川龍之介の作品です。" },
+
+  // 3: 科学・自然（4問）
+  { genre: 3, difficulty: 1, question: "カエルが成長するとき、最初に生まれる姿は何でしょう？", choices: ["オタマジャクシ", "アメンボ", "ヤゴ", "ボウフラ"], answer: 0, explanation: "オタマジャクシから手足が生えてカエルになります。" },
+  { genre: 3, difficulty: 2, question: "金属の中で、磁石にくっつきやすい代表的なものはどれでしょう？", choices: ["銅", "アルミニウム", "鉄", "金"], answer: 2, explanation: "鉄・ニッケル・コバルトなどは磁石に引きつけられます。" },
+  { genre: 3, difficulty: 3, question: "人の血液で、酸素を全身に運ぶ働きをする成分は何でしょう？", choices: ["白血球", "赤血球", "血小板", "血しょう"], answer: 1, explanation: "赤血球に含まれるヘモグロビンが酸素を運びます。" },
+  { genre: 3, difficulty: 4, question: "水は通常、摂氏何度で沸騰するでしょう？", choices: ["0度", "50度", "100度", "120度"], answer: 2, explanation: "1気圧のもとでは水は100℃で沸騰します。" },
+
+  // 4: 芸能・音楽・映画（4問）
+  { genre: 4, difficulty: 1, question: "ギターを演奏するとき、弦をはじくために使う小さな板状の道具は何でしょう？", choices: ["ピック", "バチ", "リード", "メトロノーム"], answer: 0, explanation: "ギターやベースで使う道具をピックと呼びます。" },
+  { genre: 4, difficulty: 2, question: "音楽のテンポを正確に刻むために使う振り子式の装置は何でしょう？", choices: ["チューナー", "メトロノーム", "カポタスト", "アンプ"], answer: 1, explanation: "一定の速さで音を鳴らしてリズムを合わせる道具です。" },
+  { genre: 4, difficulty: 3, question: "映画館で上映される映画の予告編のことを英語で何というでしょう？", choices: ["trailer", "subtitle", "director", "cast"], answer: 0, explanation: "予告編は trailer（トレーラー）と言います。" },
+  { genre: 4, difficulty: 4, question: "『魔女の宅急便』で、主人公キキと一緒に旅をする黒猫の名前は何でしょう？", choices: ["ジジ", "ルナ", "クロ", "トンボ"], answer: 0, explanation: "言葉を話す黒猫の名前はジジです。" },
+
+  // 5: アニメ・漫画・ゲーム（4問）
+  { genre: 5, difficulty: 1, question: "『ドラえもん』で、のび太のクラスメイトで歌が大好きな少年は誰でしょう？", choices: ["スネ夫", "ジャイアン", "出木杉くん", "安雄"], answer: 1, explanation: "剛田武（ジャイアン）は歌が大好きです。" },
+  { genre: 5, difficulty: 2, question: "『スーパーマリオ』シリーズで、マリオがよく助けるキノコ王国の姫は誰でしょう？", choices: ["デイジー姫", "ピーチ姫", "ロゼッタ", "ポリーン"], answer: 1, explanation: "キノコ王国の姫はピーチ姫です。" },
+  { genre: 5, difficulty: 3, question: "『ポケットモンスター』で、モンスターボールを投げて捕まえるのは何でしょう？", choices: ["ポケモン", "ジムリーダー", "きのみ", "わざマシン"], answer: 0, explanation: "野生のポケモンを捕まえるために使います。" },
+  { genre: 5, difficulty: 4, question: "『サザエさん』で、サザエさんの夫の名前は何でしょう？", choices: ["マスオ", "波平", "ノリスケ", "イクラ"], answer: 0, explanation: "フグ田マスオがサザエさんの夫です。" },
+
+  // 6: 生活・グルメ・雑学（4問）
+  { genre: 6, difficulty: 1, question: "カレーライスを作るときによく使われる、黄色いスパイスは何でしょう？", choices: ["シナモン", "ターメリック", "バジル", "ミント"], answer: 1, explanation: "ターメリック（ウコン）がカレーの黄色の素になります。" },
+  { genre: 6, difficulty: 2, question: "お米を炊くとき、洗った米に浸す液体の基本は何でしょう？", choices: ["お湯", "水", "だし汁", "牛乳"], answer: 1, explanation: "基本は水を使って炊飯します。" },
+  { genre: 6, difficulty: 3, question: "日本の硬貨で、穴が開いている硬貨は5円玉ともう一つは何でしょう？", choices: ["1円玉", "10円玉", "50円玉", "100円玉"], answer: 2, explanation: "穴が開いているのは5円玉と50円玉の2種類です。" },
+  { genre: 6, difficulty: 4, question: "「おはよう」より少し丁寧な朝のあいさつは何でしょう？", choices: ["こんにちは", "こんばんは", "おはようございます", "おやすみなさい"], answer: 2, explanation: "朝の丁寧なあいさつは「おはようございます」です。" },
+
+  // 7: その他（4問）
+  { genre: 7, difficulty: 1, question: "1週間は何日でしょう？", choices: ["5日", "6日", "7日", "8日"], answer: 2, explanation: "1週間は7日間です。" },
+  { genre: 7, difficulty: 2, question: "1分は何秒でしょう？", choices: ["30秒", "50秒", "60秒", "100秒"], answer: 2, explanation: "1分は60秒です。" },
+  { genre: 7, difficulty: 3, question: "赤と黄色を混ぜると、一般的に何色になるでしょう？", choices: ["緑色", "紫色", "オレンジ色", "水色"], answer: 2, explanation: "赤と黄色を混ぜるとオレンジ色（だいだい色）になります。" },
+  { genre: 7, difficulty: 4, question: "コンパス（方位磁針）の針が一般的に指す方角はどちらでしょう？", choices: ["東", "西", "南", "北"], answer: 3, explanation: "方位磁針のN極は通常、北を指します。" },
+
+// --- 追加第2弾（各ジャンル4問・計28問） ---
+  // 1: 歴史・地理・社会
+  { genre: 1, difficulty: 1, question: "日本で一番北にある都道府県はどこでしょう？", choices: ["北海道", "青森県", "秋田県", "岩手県"], answer: 0, explanation: "最北端の宗谷岬や択捉島がある北海道です。" },
+  { genre: 1, difficulty: 2, question: "1853年に黒船を率いて浦賀に来航したアメリカの提督は誰でしょう？", choices: ["ハリス", "ペリー", "マッカーサー", "リンカーン"], answer: 1, explanation: "マシュー・ペリー提督が浦賀沖に来航しました。" },
+  { genre: 1, difficulty: 3, question: "南アメリカ大陸で最も面積が広く、公用語がポルトガル語の国はどこでしょう？", choices: ["アルゼンチン", "ペルー", "ブラジル", "チリ"], answer: 2, explanation: "ブラジルは南米最大の国で、公用語はポルトガル語です。" },
+  { genre: 1, difficulty: 4, question: "江戸時代に参勤交代が制度化され、大名に江戸と領地の往復を義務付けた将軍は誰でしょう？", choices: ["徳川家康", "徳川秀忠", "徳川家光", "徳川綱吉"], answer: 2, explanation: "3代将軍・徳川家光の時代に参勤交代が制度化されました。" },
+
+  // 2: 文学・語学・芸術
+  { genre: 2, difficulty: 1, question: "「夏目漱石」の代表作で、四国・松山が舞台とされる小説は何でしょう？", choices: ["坊っちゃん", "こころ", "三四郎", "それから"], answer: 0, explanation: "『坊っちゃん』は松山をモデルにした作品として知られます。" },
+  { genre: 2, difficulty: 2, question: "日本の古典文学で、平安時代中期に清少納言が書いた随筆は何でしょう？", choices: ["土佐日記", "枕草子", "更級日記", "蜻蛉日記"], answer: 1, explanation: "四季や折々の感想をつづった『枕草子』です。" },
+  { genre: 2, difficulty: 3, question: "英語で「ありがとう」を表す定番の表現はどれでしょう？", choices: ["Thank you", "Excuse me", "Good luck", "See you"], answer: 0, explanation: "Thank you は感謝を伝える基本表現です。" },
+  { genre: 2, difficulty: 4, question: "『古事記』が完成したとされる西暦は何年でしょう？", choices: ["701年", "710年", "712年", "759年"], answer: 2, explanation: "712年（和銅5年）に太安万侶によって撰上されました。" },
+
+  // 3: 科学・自然
+  { genre: 3, difficulty: 1, question: "太陽が昇る基本的な方角はどちらでしょう？", choices: ["東", "西", "南", "北"], answer: 0, explanation: "地球の自転により、太陽は東から昇り西へ沈みます。" },
+  { genre: 3, difficulty: 2, question: "水と油を混ぜたとき、一般的にどちらが上に浮かぶでしょう？", choices: ["水", "油", "どちらも同じ高さになる", "必ず下に沈む"], answer: 1, explanation: "油は水より密度（重さ）が小さいため、上に浮かびます。" },
+  { genre: 3, difficulty: 3, question: "植物の根から吸い上げた水や養分を茎や葉へ運ぶ管を何というでしょう？", choices: ["導管", "気管", "食道", "神経"], answer: 0, explanation: "水や無機養分を通す管を導管、養分を運ぶ管を師管と呼びます。" },
+  { genre: 3, difficulty: 4, question: "周期表で原子番号1番の元素は何でしょう？", choices: ["ヘリウム", "水素", "炭素", "酸素"], answer: 1, explanation: "原子番号1番は水素（H）です。" },
+
+  // 4: 芸能・音楽・映画
+  { genre: 4, difficulty: 1, question: "ドラムで太鼓やシンバルをたたくときに手に持つ棒を何というでしょう？", choices: ["スティック", "弓", "ピック", "マレット"], answer: 0, explanation: "ドラムを演奏するときに使う棒はスティックと呼ばれます。" },
+  { genre: 4, difficulty: 2, question: "ピアノやギターなどで、音を長く響かせるために使う足元の装置は何でしょう？", choices: ["ペダル", "カポ", "チューナー", "シールド"], answer: 0, explanation: "ダンパーペダルを踏むと弦の響きが持続します。" },
+  { genre: 4, difficulty: 3, question: "映画の出演者のことを英語で何というでしょう？", choices: ["cast", "script", "frame", "scene"], answer: 0, explanation: "出演陣や配役は cast（キャスト）と呼ばれます。" },
+  { genre: 4, difficulty: 4, question: "『千と千尋の神隠し』で、主人公・千尋が働くことになる油屋の女将は誰でしょう？", choices: ["銭婆", "湯婆婆", "リン", "カオナシ"], answer: 1, explanation: "油屋「油屋」を仕切る魔女の湯婆婆です。" },
+
+  // 5: アニメ・漫画・ゲーム
+  { genre: 5, difficulty: 1, question: "『ドラえもん』で、のび太の家の近くにある空き地によくあるものは何でしょう？", choices: ["土管", "噴水", "観覧車", "信号機"], answer: 0, explanation: "空き地に積まれた土管はおなじみの風景です。" },
+  { genre: 5, difficulty: 2, question: "『スーパーマリオ』で、マリオが小さくなったときに大きくなるアイテムは何でしょう？", choices: ["スーパーキノコ", "スーパースター", "ファイアフラワー", "1UPキノコ"], answer: 0, explanation: "スーパーキノコを取るとマリオが大きくなります。" },
+  { genre: 5, difficulty: 3, question: "『ポケットモンスター』で、冒険の最初に博士からもらうことが多い道具は何でしょう？", choices: ["モンスターボール", "つりざお", "じてんしゃ", "そらをとぶチケット"], answer: 0, explanation: "ポケモンを捕まえるためのモンスターボールを受け取ります。" },
+  { genre: 5, difficulty: 4, question: "『サザエさん』で、波平とフネの長男にあたる人物は誰でしょう？", choices: ["マスオ", "カツオ", "ノリスケ", "タラオ"], answer: 1, explanation: "磯野カツオが長男で、サザエが長女、ワカメが次女です。" },
+
+  // 6: 生活・グルメ・雑学
+  { genre: 6, difficulty: 1, question: "パンに塗る定番の乳製品で、牛乳から作られるものは何でしょう？", choices: ["バター", "しょうゆ", "みそ", "酢"], answer: 0, explanation: "乳脂肪分を練り上げて作られるバターです。" },
+  { genre: 6, difficulty: 2, question: "料理で「小さじ1」は何ミリリットルと定められているでしょう？", choices: ["5ミリリットル", "10ミリリットル", "15ミリリットル", "20ミリリットル"], answer: 0, explanation: "計量スプーンの小さじ1は5mL、大さじ1は15mLです。" },
+  { genre: 6, difficulty: 3, question: "日本の硬貨で、現在発行されている中で一番額面が大きいものは何でしょう？", choices: ["100円玉", "500円玉", "1000円玉", "5000円玉"], answer: 1, explanation: "硬貨で一番大きい額面は500円玉です。" },
+  { genre: 6, difficulty: 4, question: "「いただきます」という言葉は、もともと何を受け取るときの謙譲語でしょう？", choices: ["食べ物や命", "手紙や荷物", "お釣り", "切符"], answer: 0, explanation: "自然の恵みや食材の命をありがたく頂戴するという意味に由来します。" },
+
+  // 7: その他
+  { genre: 7, difficulty: 1, question: "1年は通常、何ヶ月あるでしょう？", choices: ["10ヶ月", "11ヶ月", "12ヶ月", "13ヶ月"], answer: 2, explanation: "1年は12ヶ月で構成されています。" },
+  { genre: 7, difficulty: 2, question: "時計の長針が1周すると、何分経過したことになるでしょう？", choices: ["15分", "30分", "45分", "60分"], answer: 3, explanation: "長針（分針）が文字盤を1周すると60分（1時間）です。" },
+  { genre: 7, difficulty: 3, question: "青と黄色を混ぜると、一般的に何色になるでしょう？", choices: ["紫色", "緑色", "茶色", "ピンク色"], answer: 1, explanation: "青と黄色を混ぜると緑色になります。" },
+  { genre: 7, difficulty: 4, question: "一般的なアナログ時計で、文字盤の「12」の反対側にある数字は何でしょう？", choices: ["3", "6", "9", "1"], answer: 1, explanation: "12の真向かいには6があります。" },
+// --- 追加第3弾（各ジャンル4問・計28問） ---
+  // 1: 歴史・地理・社会
+  { genre: 1, difficulty: 1, question: "日本で一番南にある都道府県はどこでしょう？", choices: ["鹿児島県", "沖縄県", "宮崎県", "熊本県"], answer: 1, explanation: "波照間島や沖ノ鳥島（東京都）などのうち、県全体として最南端に位置するのは沖縄県です。" },
+  { genre: 1, difficulty: 2, question: "794年に桓武天皇が都を移した「平安京」は、現在のどの都道府県にあるでしょう？", choices: ["奈良県", "京都府", "大阪府", "滋賀県"], answer: 1, explanation: "平安京は現在の京都市を中心に築かれました。" },
+  { genre: 1, difficulty: 3, question: "日本国憲法の三原則は「国民主権」「基本的人権の尊重」と、あと一つは何でしょう？", choices: ["平和主義", "三権分立", "地方自治", "納税の義務"], answer: 0, explanation: "平和主義を加えた3つが日本国憲法の基本原則です。" },
+  { genre: 1, difficulty: 4, question: "1492年に大西洋を横断してアメリカ大陸の島々に到達した探検家は誰でしょう？", choices: ["マゼラン", "コロンブス", "バスコ・ダ・ガマ", "マルコ・ポーロ"], answer: 1, explanation: "クリストファー・コロンブスが1492年にカリブ海の島に到達しました。" },
+
+  // 2: 文学・語学・芸術
+  { genre: 2, difficulty: 1, question: "日本の伝統的な「短歌」は、全部で何音の詩でしょう？", choices: ["17音", "24音", "31音", "40音"], answer: 2, explanation: "五・七・五・七・七の31音で詠まれます。" },
+  { genre: 2, difficulty: 2, question: "『注文の多い料理店』の主人公の2人の紳士が迷い込んだお店の名前は何でしょう？", choices: ["山猫軒", "どんぐり軒", "銀河亭", "風又食堂"], answer: 0, explanation: "宮沢賢治の童話に登場する西洋料理店は「山猫軒」です。" },
+  { genre: 2, difficulty: 3, question: "英語で「水曜日」を表す単語はどれでしょう？", choices: ["Tuesday", "Wednesday", "Thursday", "Saturday"], answer: 1, explanation: "Wednesday（ウェンズデー）が水曜日です。" },
+  { genre: 2, difficulty: 4, question: "江戸時代の浮世絵師・葛飾北斎が富士山を題材に描いた連作版画の代表作は何でしょう？", choices: ["東海道五十三次", "富嶽三十六景", "名所江戸百景", "風神雷神図屏風"], answer: 1, explanation: "「神奈川沖浪裏」などで知られる『富嶽三十六景』です。" },
+
+  // 3: 科学・自然
+  { genre: 3, difficulty: 1, question: "昆虫の体は何つの部分（頭・胸・腹）に分かれているでしょう？", choices: ["2つ", "3つ", "4つ", "5つ"], answer: 1, explanation: "昆虫の体は「頭部・胸部・腹部」の3つに分かれています。" },
+  { genre: 3, difficulty: 2, question: "虹が空に見えるとき、太陽は観察者から見てどちら側にあるでしょう？", choices: ["虹と同じ方向", "虹と反対側（背中側）", "真上", "真下"], answer: 1, explanation: "太陽を背にして水滴がある方向を見たときに虹が現れます。" },
+  { genre: 3, difficulty: 3, question: "電池のプラス極とマイナス極を導線でつないだとき、電流はどちらからどちらへ流れると定義されているでしょう？", choices: ["プラス極からマイナス極", "マイナス極からプラス極", "交互に変わる", "流れない"], answer: 0, explanation: "電流の向きはプラス極からマイナス極へ流れると決められています。" },
+  { genre: 3, difficulty: 4, question: "地球の大気圏で、オゾン層が主に存在している層はどこでしょう？", choices: ["対流圏", "成層圏", "中間圏", "熱圏"], answer: 1, explanation: "地上約10〜50kmの成層圏にオゾン層が多く存在し、紫外線を吸収します。" },
+
+  // 4: 芸能・音楽・映画
+  { genre: 4, difficulty: 1, question: "合唱や吹奏楽で、演奏の前に全員で音を合わせる作業を何というでしょう？", choices: ["チューニング", "アンコール", "ソロ", "フィナーレ"], answer: 0, explanation: "音程を合わせることをチューニング（調律）と呼びます。" },
+  { genre: 4, difficulty: 2, question: "楽譜の最初に書かれる「ト音記号」は、どの音の位置を示しているでしょう？", choices: ["ド", "ミ", "ソ", "ラ"], answer: 2, explanation: "ト音記号の渦巻きの中心は「ソ（日本音名でト）」の位置です。" },
+  { genre: 4, difficulty: 3, question: "映画の撮影で、監督が撮影開始を合図するときにかける掛け声は何でしょう？", choices: ["アクション", "カット", "カーテンコール", "リハーサル"], answer: 0, explanation: "「よーい、アクション（Action）」で演技が始まります。" },
+  { genre: 4, difficulty: 4, question: "オーケストラの楽器で、木管楽器に分類されるものはどれでしょう？", choices: ["トランペット", "フルート", "ホルン", "トロンボーン"], answer: 1, explanation: "フルートは金属製ですが、歴史的経緯と発音原理から木管楽器に分類されます。" },
+
+  // 5: アニメ・漫画・ゲーム
+  { genre: 5, difficulty: 1, question: "『ドラえもん』で、のび太がテストでよく取ってしまう点数は何点でしょう？", choices: ["0点", "10点", "30点", "50点"], answer: 0, explanation: "のび太は0点を取ってしまう場面がよく描かれます。" },
+  { genre: 5, difficulty: 2, question: "『スーパーマリオ』で、取ると一定時間無敵になって音楽が変わるアイテムは何でしょう？", choices: ["スーパースター", "ファイアフラワー", "スーパーこのは", "コイン"], answer: 0, explanation: "スーパースターを取ると点滅して無敵状態になります。" },
+  { genre: 5, difficulty: 3, question: "『ポケットモンスター』で、傷ついたポケモンを回復してくれる施設は何でしょう？", choices: ["ポケモンセンター", "フレンドリィショップ", "ポケモンジム", "サファリゾーン"], answer: 0, explanation: "ポケモンセンターで手持ちのポケモンを無料で回復できます。" },
+  { genre: 5, difficulty: 4, question: "ゲーム『テトリス』で、落ちてくるブロック（テトリミノ）はそれぞれ何個の正方形からできているでしょう？", choices: ["3個", "4個", "5個", "6個"], answer: 1, explanation: "すべてのブロックは4個の正方形が組み合わさった形をしています。" },
+
+  // 6: 生活・グルメ・雑学
+  { genre: 6, difficulty: 1, question: "日本の食卓でよく使われる「みそ」の主な原料となる豆は何でしょう？", choices: ["大豆", "小豆", "そら豆", "えんどう豆"], answer: 0, explanation: "味噌は大豆に麹と塩を加えて発酵させて作ります。" },
+  { genre: 6, difficulty: 2, question: "日本の紙幣（お札）を現在発行している機関はどこでしょう？", choices: ["日本銀行", "財務省", "造幣局", "総務省"], answer: 0, explanation: "紙幣（日本銀行券）は日本銀行が発行し、硬貨は政府が発行します。" },
+  { genre: 6, difficulty: 3, question: "封筒に切手を貼るとき、縦長の封筒ではどの位置に貼るのが基本でしょう？", choices: ["左上", "右上", "左下", "右下"], answer: 0, explanation: "縦長封筒は左上、横長封筒は右上に貼るのがマナーとされています。" },
+  { genre: 6, difficulty: 4, question: "コーヒー豆の産地として有名な「キリマンジャロ」は、アフリカのどの国にある山でしょう？", choices: ["ケニア", "エチオピア", "タンザニア", "ウガンダ"], answer: 2, explanation: "キリマンジャロはタンザニア北東部にあるアフリカ最高峰です。" },
+
+  // 7: その他
+  { genre: 7, difficulty: 1, question: "1日は何時間でしょう？", choices: ["12時間", "24時間", "36時間", "48時間"], answer: 1, explanation: "1日は24時間です。" },
+  { genre: 7, difficulty: 2, question: "三角形の内角の和は何度でしょう？", choices: ["90度", "180度", "270度", "360度"], answer: 1, explanation: "どんな三角形でも3つの内角を足すと180度になります。" },
+  { genre: 7, difficulty: 3, question: "じゃんけんで「グー」「チョキ」「パー」のうち、チョキに勝つ手はどれでしょう？", choices: ["グー", "チョキ", "パー", "どれも同じ"], answer: 0, explanation: "グーはチョキに勝ち、パーに負けます。" },
+  { genre: 7, difficulty: 4, question: "チェスの盤面は、縦と横にそれぞれ何マスずつ並んでいるでしょう？", choices: ["6マス", "8マス", "9マス", "10マス"], answer: 1, explanation: "チェス盤は縦8マス×横8マスの合計64マスです。" }
+];
 // 基本問題と追加問題を結合してゲーム全体で使用
 const QUIZ_DATA = BASE_QUIZ_DATA.concat(EXTRA_QUIZ_DATA);
 
