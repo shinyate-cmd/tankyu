@@ -85,6 +85,13 @@
       gap: 10px;
       align-items: center;
     }
+    .title-audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+    }
     .status-box {
       background-color: #243040;
       padding: 14px;
@@ -120,149 +127,158 @@
 </head>
 <body>
 
-  <!-- 上部配置スロット（タイトル画面用） -->
-  <div id="top-control-slot">
-    <header id="control-bar" class="control-bar" aria-label="音声とBGMの設定">
-      <button id="toggle-tts-btn" aria-pressed="false">音声読み上げ: オフ</button>
-      <label for="tts-rate">読み上げ速度:</label>
-      <select id="tts-rate">
-        <option value="0.8">遅い (0.8倍)</option>
-        <option value="1.0" selected>普通 (1.0倍)</option>
-        <option value="1.3">速い (1.3倍)</option>
-        <option value="1.6">とても速い (1.6倍)</option>
-      </select>
+  <!-- 1. タイトル画面（1行目：タイトル / 2行目：BGMオンオフ・音声読み上げオンオフのみ） -->
+  <section id="screen-title" class="panel">
+    <h1 id="title-heading" tabindex="0" style="border-bottom: none; margin-bottom: 4px; cursor: pointer;">タンキュウ 〜テキスト読み上げクイズゲーム〜</h1>
+    <div class="title-audio-row">
       <button id="toggle-bgm-btn" aria-pressed="false">BGM: オフ</button>
-    </header>
-  </div>
+      <button id="toggle-tts-btn" aria-pressed="false">音声読み上げ: オフ</button>
+      <button id="btn-go-menu" class="primary-btn">次へ（メニューへ）</button>
+    </div>
+  </section>
 
-  <main id="app-container">
-    <!-- 1. タイトル画面 -->
-    <section id="screen-title" class="panel">
-      <h1>タンキュウ<br><small>〜テキスト読み上げクイズゲーム〜</small></h1>
-      <p class="guide-text">操作説明：遊びたいモードのボタンを押してください。</p>
-      <button id="btn-mode-battle" class="primary-btn">対戦モード（NPCとクイズ対決）</button>
-      <button id="btn-mode-study" class="primary-btn">勉強モード（じっくり知識を習得）</button>
-      <button id="btn-show-stats">成績・戦績を見る</button>
-    </section>
+  <!-- 2. メインメニュー画面（簡単なゲーム説明 + モード選択 + 下部にBGM・読み上げ操作） -->
+  <section id="screen-menu" class="panel hidden">
+    <h2>タンキュウ メニュー</h2>
+    <div class="status-box" id="menu-game-desc">
+      <strong>ゲーム説明：</strong><br>
+      7つのジャンルから出題されるクイズゲームです。対戦相手（NPC）と問題を出し合う「対戦モード」と、自分のペースで知識を深める「勉強モード」があります。音声読み上げやBGMを活用しながらお楽しみください。
+    </div>
+    <p class="guide-text">操作説明：遊びたいモード、または成績を見るのボタンを押してください。</p>
+    <button id="btn-mode-battle" class="primary-btn">対戦モード（NPCとクイズ対決）</button>
+    <button id="btn-mode-study" class="primary-btn">勉強モード（じっくり知識を習得）</button>
+    <button id="btn-show-stats">成績を見る</button>
+    <br><br>
+    <button id="btn-back-title-from-menu">タイトルへ戻る</button>
+  </section>
 
-    <!-- 2. 対戦モード設定画面 -->
-    <section id="screen-battle-setup" class="panel hidden">
-      <h2>対戦モード設定</h2>
-      <div class="status-box" id="npc-desc-box">対戦相手を選んでください。</div>
+  <!-- 3. 対戦モード設定画面 -->
+  <section id="screen-battle-setup" class="panel hidden">
+    <h2>対戦モード設定</h2>
+    <div class="status-box" id="npc-desc-box">対戦相手を選んでください。</div>
+    
+    <label for="select-npc">対戦相手（NPC）:</label>
+    <select id="select-npc"></select>
+    <button id="btn-random-npc">ランダムで選ぶ</button>
+    <br><br>
+
+    <label for="select-battle-count">お互いの出題数（1人あたり）:</label>
+    <select id="select-battle-count">
+      <option value="5">5問ずつ（計10問）</option>
+      <option value="6">6問ずつ（計12問）</option>
+      <option value="7">7問ずつ（計14問）</option>
+      <option value="8">8問ずつ（計16問）</option>
+      <option value="9">9問ずつ（計18問）</option>
+      <option value="10">10問ずつ（計20問）</option>
+    </select>
+
+    <p class="guide-text">操作説明：相手と問題数を選んだら「対戦開始！」を押してください。</p>
+    <button id="btn-start-battle" class="primary-btn">対戦開始！</button>
+    <button class="btn-back-menu">メニューへ戻る</button>
+  </section>
+
+  <!-- 4. 勉強モード設定画面 -->
+  <section id="screen-study-setup" class="panel hidden">
+    <h2>勉強モード設定</h2>
+    
+    <label for="select-study-genre">ジャンル:</label>
+    <select id="select-study-genre">
+      <option value="all">すべてのジャンル</option>
+    </select>
+    <br><br>
+
+    <label for="select-study-diff">難易度:</label>
+    <select id="select-study-diff">
+      <option value="1">1: 簡単</option>
+      <option value="2">2: 普通</option>
+      <option value="3">3: 難しい</option>
+      <option value="4">4: 博士</option>
+      <option value="all">全難易度ランダム</option>
+    </select>
+    <br><br>
+
+    <label for="select-study-count">出題数:</label>
+    <select id="select-study-count">
+      <option value="5">5問</option>
+      <option value="10">10問</option>
+      <option value="15">15問</option>
+      <option value="20">20問</option>
+      <option value="0">無制限（終了するまで）</option>
+    </select>
+
+    <p class="guide-text">操作説明：条件を選んだら「勉強開始！」を押してください。</p>
+    <button id="btn-start-study" class="primary-btn">勉強開始！</button>
+    <button class="btn-back-menu">メニューへ戻る</button>
+  </section>
+
+  <!-- 5. クイズプレイ画面 -->
+  <section id="screen-game" class="panel hidden">
+    <div id="game-header" class="status-box" aria-live="polite"></div>
+    
+    <div id="player-ask-area" class="hidden">
+      <h3 id="player-ask-title">あなたの出題ターンです</h3>
+      <p class="guide-text">操作説明：相手に出題したい問題のボタンを1つ押してください。</p>
+      <div id="player-question-choices"></div>
+    </div>
+
+    <div id="answer-area" class="hidden">
+      <h3 id="question-meta">ジャンル・難易度</h3>
+      <p id="question-text" style="font-size: 1.3rem; font-weight: bold;"></p>
+      <p id="answer-guide" class="guide-text">操作説明：正解だと思う選択肢のボタンを押してください。</p>
+      <div id="choices-container"></div>
       
-      <label for="select-npc">対戦相手（NPC）:</label>
-      <select id="select-npc"></select>
-      <button id="btn-random-npc">ランダムで選ぶ</button>
-      <br><br>
-
-      <label for="select-battle-count">お互いの出題数（1人あたり）:</label>
-      <select id="select-battle-count">
-        <option value="5">5問ずつ（計10問）</option>
-        <option value="6">6問ずつ（計12問）</option>
-        <option value="7">7問ずつ（計14問）</option>
-        <option value="8">8問ずつ（計16問）</option>
-        <option value="9">9問ずつ（計18問）</option>
-        <option value="10">10問ずつ（計20問）</option>
-      </select>
-
-      <p class="guide-text">操作説明：相手と問題数を選んだら「対戦開始！」を押してください。</p>
-      <button id="btn-start-battle" class="primary-btn">対戦開始！</button>
-      <button class="btn-back-title">タイトルへ戻る</button>
-    </section>
-
-    <!-- 3. 勉強モード設定画面 -->
-    <section id="screen-study-setup" class="panel hidden">
-      <h2>勉強モード設定</h2>
-      
-      <label for="select-study-genre">ジャンル:</label>
-      <select id="select-study-genre">
-        <option value="all">すべてのジャンル</option>
-      </select>
-      <br><br>
-
-      <label for="select-study-diff">難易度:</label>
-      <select id="select-study-diff">
-        <option value="1">1: 簡単</option>
-        <option value="2">2: 普通</option>
-        <option value="3">3: 難しい</option>
-        <option value="4">4: 博士</option>
-        <option value="all">全難易度ランダム</option>
-      </select>
-      <br><br>
-
-      <label for="select-study-count">出題数:</label>
-      <select id="select-study-count">
-        <option value="5">5問</option>
-        <option value="10">10問</option>
-        <option value="15">15問</option>
-        <option value="20">20問</option>
-        <option value="0">無制限（終了するまで）</option>
-      </select>
-
-      <p class="guide-text">操作説明：条件を選んだら「勉強開始！」を押してください。</p>
-      <button id="btn-start-study" class="primary-btn">勉強開始！</button>
-      <button class="btn-back-title">タイトルへ戻る</button>
-    </section>
-
-    <!-- 4. クイズプレイ画面 -->
-    <section id="screen-game" class="panel hidden">
-      <div id="game-header" class="status-box" aria-live="polite"></div>
-      
-      <div id="player-ask-area" class="hidden">
-        <h3 id="player-ask-title">あなたの出題ターンです</h3>
-        <p class="guide-text">操作説明：相手に出題したい問題のボタンを1つ押してください。</p>
-        <div id="player-question-choices"></div>
+      <div id="battle-actions" class="hidden" style="margin-top: 18px;">
+        <button id="btn-pass" class="danger-btn">パス（回答しない）</button>
+        <button id="btn-surrender" class="danger-btn">参った（降参する）</button>
       </div>
+    </div>
 
-      <div id="answer-area" class="hidden">
-        <h3 id="question-meta">ジャンル・難易度</h3>
-        <p id="question-text" style="font-size: 1.3rem; font-weight: bold;"></p>
-        <p id="answer-guide" class="guide-text">操作説明：正解だと思う選択肢のボタンを押してください。</p>
-        <div id="choices-container"></div>
-        
-        <div id="battle-actions" class="hidden" style="margin-top: 18px;">
-          <button id="btn-pass" class="danger-btn">パス（回答しない）</button>
-          <button id="btn-surrender" class="danger-btn">参った（降参する）</button>
-        </div>
-      </div>
+    <div id="feedback-area" class="hidden status-box" aria-live="assertive">
+      <p id="feedback-text" style="font-size: 1.15rem;"></p>
+      <p class="guide-text">操作説明：内容を確認したら「次へ進む」を押してください。</p>
+      <button id="btn-next-turn" class="primary-btn">次へ進む</button>
+    </div>
 
-      <div id="feedback-area" class="hidden status-box" aria-live="assertive">
-        <p id="feedback-text" style="font-size: 1.15rem;"></p>
-        <p class="guide-text">操作説明：内容を確認したら「次へ進む」を押してください。</p>
-        <button id="btn-next-turn" class="primary-btn">次へ進む</button>
-      </div>
+    <div style="margin-top: 24px; border-top: 1px solid #334155; padding-top: 14px;">
+      <button id="btn-quit-game">ゲームを中断してメニューへ</button>
+    </div>
+  </section>
 
-      <div style="margin-top: 24px; border-top: 1px solid #334155; padding-top: 14px;">
-        <button id="btn-quit-game">ゲームを中断してタイトルへ</button>
-      </div>
-    </section>
+  <!-- 6. リザルト画面 -->
+  <section id="screen-result" class="panel hidden">
+    <h2>結果発表</h2>
+    <div id="result-summary" class="status-box" style="font-size: 1.15rem;"></div>
+    <p class="guide-text">操作説明：「メニューへ戻る」を押すとメニュー画面に戻ります。</p>
+    <button class="btn-back-menu primary-btn">メニューへ戻る</button>
+  </section>
 
-    <!-- 5. リザルト画面 -->
-    <section id="screen-result" class="panel hidden">
-      <h2>結果発表</h2>
-      <div id="result-summary" class="status-box" style="font-size: 1.15rem;"></div>
-      <p class="guide-text">操作説明：「タイトルへ戻る」を押すと最初の画面に戻ります。</p>
-      <button class="btn-back-title primary-btn">タイトルへ戻る</button>
-    </section>
+  <!-- 7. 成績画面 -->
+  <section id="screen-stats" class="panel hidden">
+    <h2>これまでの成績</h2>
+    <h3>対戦モード戦績（NPC別）</h3>
+    <div id="stats-battle-container"></div>
 
-    <!-- 6. 成績画面 -->
-    <section id="screen-stats" class="panel hidden">
-      <h2>これまでの成績</h2>
-      <h3>対戦モード戦績（NPC別）</h3>
-      <div id="stats-battle-container"></div>
+    <h3>勉強モード成績（ジャンル別）</h3>
+    <div id="stats-study-container"></div>
 
-      <h3>勉強モード成績（ジャンル別）</h3>
-      <div id="stats-study-container"></div>
+    <br>
+    <p class="guide-text">操作説明：確認が終わったら「メニューへ戻る」を押してください。</p>
+    <button id="btn-reset-stats" class="danger-btn">成績データをリセットする</button>
+    <button class="btn-back-menu primary-btn">メニューへ戻る</button>
+  </section>
 
-      <br>
-      <p class="guide-text">操作説明：確認が終わったら「タイトルへ戻る」を押してください。</p>
-      <button id="btn-reset-stats" class="danger-btn">成績データをリセットする</button>
-      <button class="btn-back-title primary-btn">タイトルへ戻る</button>
-    </section>
-  </main>
-
-  <!-- 下部配置スロット（ゲーム開始以降用） -->
-  <div id="bottom-control-slot"></div>
+  <!-- 画面下部コントロールバー（メニュー画面以降で表示・タイトル画面では非表示） -->
+  <footer id="bottom-control-bar" class="control-bar hidden" aria-label="画面下部の音声とBGM設定">
+    <button id="bottom-toggle-bgm-btn" aria-pressed="false">BGM: オフ</button>
+    <button id="bottom-toggle-tts-btn" aria-pressed="false">音声読み上げ: オフ</button>
+    <label for="tts-rate">読み上げ速度:</label>
+    <select id="tts-rate">
+      <option value="0.8">遅い (0.8倍)</option>
+      <option value="1.0" selected>普通 (1.0倍)</option>
+      <option value="1.3">速い (1.3倍)</option>
+      <option value="1.6">とても速い (1.6倍)</option>
+    </select>
+  </footer>
 
   <div id="sr-announcer" aria-live="polite" style="position:absolute; left:-9999px;"></div>
 
@@ -504,7 +520,6 @@ function ensureAudioContext() {
   }
 }
 
-// 効果音：正解（ピンポン♪）
 function playSeCorrect() {
   ensureAudioContext();
   const now = state.audioCtx.currentTime;
@@ -522,7 +537,6 @@ function playSeCorrect() {
   });
 }
 
-// 効果音：不正解（ブブー）
 function playSeWrong() {
   ensureAudioContext();
   const now = state.audioCtx.currentTime;
@@ -540,7 +554,6 @@ function playSeWrong() {
   });
 }
 
-// 和音（複数音同時発音）対応の伴奏プレイヤー
 function playChordVoice(freqs, duration, volume = 0.018) {
   if (!freqs || freqs.length === 0) return;
   const ctx = state.audioCtx;
@@ -566,7 +579,6 @@ function playChordVoice(freqs, duration, volume = 0.018) {
   });
 }
 
-// 楽器音色別シンセ発音関数
 function playSynthVoice(freq, duration, instrument = "lead", volume = 0.035) {
   if (!freq || freq <= 0) return;
   const ctx = state.audioCtx;
@@ -605,7 +617,6 @@ function playSynthVoice(freq, duration, instrument = "lead", volume = 0.035) {
     osc.stop(now + duration + 0.02);
 
   } else if (instrument === "bright_lead") {
-    // 明るく伸びやかなリード音色（1オクターブ上の倍音を重ねて輝きと深みを表現）
     osc.type = "triangle";
     osc.frequency.setValueAtTime(freq, now);
 
@@ -677,7 +688,6 @@ function playSynthVoice(freq, duration, instrument = "lead", volume = 0.035) {
   }
 }
 
-// --- シーン別BGMパターン生成（起承転結・和音・ランダムメロディ対応） ---
 function buildBgmPattern(sceneName) {
   const generateRandomMelody = (scale, length, restChance = 0.2, holdChance = 0.25) => {
     const seq = [];
@@ -706,82 +716,70 @@ function buildBgmPattern(sceneName) {
   };
 
   if (sceneName === "title") {
-    // タイトル画面：「探求のはじまり」（明るく希望に満ちた4拍子・和音付き・全96拍 ≒ 44秒）
-    // 起(24拍) -> 承(24拍) -> 転(16拍) -> 結・サビ(32拍)
     const rawMelody = [
-      // 【起】朝の光の中で扉を開けるような、明るく伸びやかな歌い出し（6小節＝24拍）
-      { f: 523.25, d: 2 }, { f: 0, d: 0 }, { f: 659.25, d: 1 }, { f: 783.99, d: 1 }, // 1: ドーー・ミ・ソ
-      { f: 880.00, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       { f: 783.99, d: 1 }, // 2: ラーーー・ソ
-      { f: 659.25, d: 2 }, { f: 0, d: 0 }, { f: 587.33, d: 1 }, { f: 523.25, d: 1 }, // 3: ミーー・レ・ド
-      { f: 587.33, d: 4 }, { f: 0, d: 0 }, { f: 0, d: 0 },       { f: 0, d: 0 },      // 4: レーーーー
-      { f: 523.25, d: 2 }, { f: 0, d: 0 }, { f: 659.25, d: 1 }, { f: 783.99, d: 1 }, // 5: ドーー・ミ・ソ
-      { f: 1046.50, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },      { f: 987.77, d: 1 }, // 6: 高いドーーー・シ
+      { f: 523.25, d: 2 }, { f: 0, d: 0 }, { f: 659.25, d: 1 }, { f: 783.99, d: 1 },
+      { f: 880.00, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       { f: 783.99, d: 1 },
+      { f: 659.25, d: 2 }, { f: 0, d: 0 }, { f: 587.33, d: 1 }, { f: 523.25, d: 1 },
+      { f: 587.33, d: 4 }, { f: 0, d: 0 }, { f: 0, d: 0 },       { f: 0, d: 0 },
+      { f: 523.25, d: 2 }, { f: 0, d: 0 }, { f: 659.25, d: 1 }, { f: 783.99, d: 1 },
+      { f: 1046.50, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },      { f: 987.77, d: 1 },
 
-      // 【承】好奇心が膨らみ、冒険へ踏み出す軽やかな展開（6小節＝24拍）
-      { f: 880.00, d: 2 }, { f: 0, d: 0 }, { f: 783.99, d: 1 }, { f: 659.25, d: 1 }, // 7: ラーー・ソ・ミ
-      { f: 783.99, d: 4 }, { f: 0, d: 0 }, { f: 0, d: 0 },       { f: 0, d: 0 },      // 8: ソーーーー
-      { f: 698.46, d: 2 }, { f: 0, d: 0 }, { f: 880.00, d: 1 }, { f: 783.99, d: 1 }, // 9: ファーー・ラ・ソ
-      { f: 659.25, d: 2 }, { f: 0, d: 0 }, { f: 523.25, d: 2 }, { f: 0, d: 0 },      // 10: ミーー・ドーー
-      { f: 587.33, d: 2 }, { f: 0, d: 0 }, { f: 659.25, d: 1 }, { f: 783.99, d: 1 }, // 11: レーー・ミ・ソ
-      { f: 783.99, d: 4 }, { f: 0, d: 0 }, { f: 0, d: 0 },       { f: 0, d: 0 },      // 12: ソーーーー
+      { f: 880.00, d: 2 }, { f: 0, d: 0 }, { f: 783.99, d: 1 }, { f: 659.25, d: 1 },
+      { f: 783.99, d: 4 }, { f: 0, d: 0 }, { f: 0, d: 0 },       { f: 0, d: 0 },
+      { f: 698.46, d: 2 }, { f: 0, d: 0 }, { f: 880.00, d: 1 }, { f: 783.99, d: 1 },
+      { f: 659.25, d: 2 }, { f: 0, d: 0 }, { f: 523.25, d: 2 }, { f: 0, d: 0 },
+      { f: 587.33, d: 2 }, { f: 0, d: 0 }, { f: 659.25, d: 1 }, { f: 783.99, d: 1 },
+      { f: 783.99, d: 4 }, { f: 0, d: 0 }, { f: 0, d: 0 },       { f: 0, d: 0 },
 
-      // 【転】新しい景色を見渡すドラマチックなブリッジ（4小節＝16拍）
-      { f: 880.00, d: 2 }, { f: 0, d: 0 }, { f: 987.77, d: 1 }, { f: 1046.50, d: 1 }, // 13: ラーー・シ・高いド
-      { f: 987.77, d: 2 }, { f: 0, d: 0 }, { f: 783.99, d: 2 }, { f: 0, d: 0 },       // 14: シーー・ソーー
-      { f: 698.46, d: 2 }, { f: 0, d: 0 }, { f: 783.99, d: 1 }, { f: 880.00, d: 1 },  // 15: ファーー・ソ・ラ
-      { f: 987.77, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       { f: 783.99, d: 1 },  // 16: シーーー・ソ
+      { f: 880.00, d: 2 }, { f: 0, d: 0 }, { f: 987.77, d: 1 }, { f: 1046.50, d: 1 },
+      { f: 987.77, d: 2 }, { f: 0, d: 0 }, { f: 783.99, d: 2 }, { f: 0, d: 0 },
+      { f: 698.46, d: 2 }, { f: 0, d: 0 }, { f: 783.99, d: 1 }, { f: 880.00, d: 1 },
+      { f: 987.77, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       { f: 783.99, d: 1 },
 
-      // 【結・サビ】最も明るく壮大に歌い上げるクライマックス（8小節＝32拍）
-      { f: 1046.50, d: 2 }, { f: 0, d: 0 }, { f: 987.77, d: 1 }, { f: 880.00, d: 1 },  // 17: 高いドーー・シ・ラ
-      { f: 783.99, d: 3 },  { f: 0, d: 0 }, { f: 0, d: 0 },      { f: 659.25, d: 1 },  // 18: ソーーー・ミ
-      { f: 880.00, d: 2 },  { f: 0, d: 0 }, { f: 1046.50, d: 1 }, { f: 987.77, d: 1 }, // 19: ラーー・高いド・シ
-      { f: 783.99, d: 4 },  { f: 0, d: 0 }, { f: 0, d: 0 },      { f: 0, d: 0 },       // 20: ソーーーー
-      { f: 698.46, d: 2 },  { f: 0, d: 0 }, { f: 880.00, d: 1 }, { f: 783.99, d: 1 },  // 21: ファーー・ラ・ソ
-      { f: 659.25, d: 2 },  { f: 0, d: 0 }, { f: 587.33, d: 1 }, { f: 659.25, d: 1 },  // 22: ミーー・レ・ミ
-      { f: 523.25, d: 4 },  { f: 0, d: 0 }, { f: 0, d: 0 },      { f: 0, d: 0 },       // 23: ドーーーー（堂々とした着地）
-      { f: 523.25, d: 2 },  { f: 0, d: 0 }, { f: 0, d: 0 },      { f: 0, d: 0 }        // 24: 温かな余韻
+      { f: 1046.50, d: 2 }, { f: 0, d: 0 }, { f: 987.77, d: 1 }, { f: 880.00, d: 1 },
+      { f: 783.99, d: 3 },  { f: 0, d: 0 }, { f: 0, d: 0 },      { f: 659.25, d: 1 },
+      { f: 880.00, d: 2 },  { f: 0, d: 0 }, { f: 1046.50, d: 1 }, { f: 987.77, d: 1 },
+      { f: 783.99, d: 4 },  { f: 0, d: 0 }, { f: 0, d: 0 },      { f: 0, d: 0 },
+      { f: 698.46, d: 2 },  { f: 0, d: 0 }, { f: 880.00, d: 1 }, { f: 783.99, d: 1 },
+      { f: 659.25, d: 2 },  { f: 0, d: 0 }, { f: 587.33, d: 1 }, { f: 659.25, d: 1 },
+      { f: 523.25, d: 4 },  { f: 0, d: 0 }, { f: 0, d: 0 },      { f: 0, d: 0 },
+      { f: 523.25, d: 2 },  { f: 0, d: 0 }, { f: 0, d: 0 },      { f: 0, d: 0 }
     ];
 
-    // 温かく厚みのある和音進行（1小節＝4拍ごとに1拍目と3拍目で和音を響かせる）
     const chordProgression = [
-      // 起 (6小節)
-      [130.81, 261.63, 329.63, 392.00], // C
-      [174.61, 261.63, 349.23, 440.00], // F
-      [130.81, 261.63, 329.63, 392.00], // C
-      [196.00, 246.94, 349.23, 392.00], // G7
-      [130.81, 261.63, 329.63, 493.88], // Cmaj7
-      [110.00, 220.00, 329.63, 392.00], // Am7
-      // 承 (6小節)
-      [174.61, 261.63, 349.23, 440.00], // F
-      [130.81, 261.63, 329.63, 392.00], // C
-      [146.83, 220.00, 349.23, 440.00], // Dm7
-      [164.81, 246.94, 329.63, 392.00], // Em7
-      [146.83, 220.00, 349.23, 440.00], // Dm7
-      [196.00, 246.94, 349.23, 392.00], // G7
-      // 転 (4小節)
-      [174.61, 261.63, 349.23, 440.00], // Fmaj7
-      [164.81, 246.94, 329.63, 392.00], // Em7
-      [146.83, 220.00, 349.23, 440.00], // Dm7
-      [196.00, 246.94, 349.23, 493.88], // G13
-      // 結・サビ (8小節)
-      [130.81, 261.63, 329.63, 392.00], // C
-      [164.81, 246.94, 329.63, 392.00], // Em
-      [110.00, 220.00, 329.63, 440.00], // Am
-      [130.81, 261.63, 329.63, 392.00], // C/G
-      [174.61, 261.63, 349.23, 440.00], // F
-      [146.83, 220.00, 349.23, 392.00], // Dm7 / G
-      [130.81, 261.63, 329.63, 392.00], // C
-      [130.81, 261.63, 329.63, 493.88]  // Cmaj7
+      [130.81, 261.63, 329.63, 392.00],
+      [174.61, 261.63, 349.23, 440.00],
+      [130.81, 261.63, 329.63, 392.00],
+      [196.00, 246.94, 349.23, 392.00],
+      [130.81, 261.63, 329.63, 493.88],
+      [110.00, 220.00, 329.63, 392.00],
+      [174.61, 261.63, 349.23, 440.00],
+      [130.81, 261.63, 329.63, 392.00],
+      [146.83, 220.00, 349.23, 440.00],
+      [164.81, 246.94, 329.63, 392.00],
+      [146.83, 220.00, 349.23, 440.00],
+      [196.00, 246.94, 349.23, 392.00],
+      [174.61, 261.63, 349.23, 440.00],
+      [164.81, 246.94, 329.63, 392.00],
+      [146.83, 220.00, 349.23, 440.00],
+      [196.00, 246.94, 349.23, 493.88],
+      [130.81, 261.63, 329.63, 392.00],
+      [164.81, 246.94, 329.63, 392.00],
+      [110.00, 220.00, 329.63, 440.00],
+      [130.81, 261.63, 329.63, 392.00],
+      [174.61, 261.63, 349.23, 440.00],
+      [146.83, 220.00, 349.23, 392.00],
+      [130.81, 261.63, 329.63, 392.00],
+      [130.81, 261.63, 329.63, 493.88]
     ];
 
     const chords = [];
     chordProgression.forEach(c => {
-      // 1拍目にフル和音、3拍目に上声部の優しい和音を鳴らしてリズムと深みを出す
       chords.push(c, null, [c[1], c[2], c[3]], null);
     });
 
     return {
-      tempo: 460, // 0.46秒 × 96拍 ≒ 44.1秒
+      tempo: 460,
       leadInst: "bright_lead",
       leadVol: 0.036,
       chords: chords,
@@ -878,11 +876,29 @@ function setBgmScene(sceneName, forceRegenerate = false) {
   }
 }
 
+function syncAudioToggleButtons() {
+  const bgmText = `BGM: ${state.bgmEnabled ? "オン" : "オフ"}`;
+  ["toggle-bgm-btn", "bottom-toggle-bgm-btn"].forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) {
+      btn.textContent = bgmText;
+      btn.setAttribute("aria-pressed", state.bgmEnabled);
+    }
+  });
+
+  const ttsText = `音声読み上げ: ${state.ttsEnabled ? "オン" : "オフ"}`;
+  ["toggle-tts-btn", "bottom-toggle-tts-btn"].forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) {
+      btn.textContent = ttsText;
+      btn.setAttribute("aria-pressed", state.ttsEnabled);
+    }
+  });
+}
+
 function toggleBgm() {
   state.bgmEnabled = !state.bgmEnabled;
-  const btn = document.getElementById("toggle-bgm-btn");
-  btn.textContent = `BGM: ${state.bgmEnabled ? "オン" : "オフ"}`;
-  btn.setAttribute("aria-pressed", state.bgmEnabled);
+  syncAudioToggleButtons();
   if (state.bgmEnabled) {
     if (!state.activeBgmPattern) {
       state.activeBgmPattern = buildBgmPattern(state.currentBgmScene);
@@ -890,6 +906,16 @@ function toggleBgm() {
     startBgm();
   } else {
     stopBgm();
+  }
+}
+
+function toggleTts() {
+  state.ttsEnabled = !state.ttsEnabled;
+  syncAudioToggleButtons();
+  if (state.ttsEnabled) {
+    speak("音声読み上げをオンにしました。タンキュウ、テキスト読み上げクイズゲーム。");
+  } else {
+    window.speechSynthesis.cancel();
   }
 }
 
@@ -906,18 +932,15 @@ function startBgm() {
     const idx = step % len;
     const beatSec = pattern.tempo / 1000;
 
-    // 和音パート（タイトル画面の深みのある和音）
     if (pattern.chords && pattern.chords[idx]) {
       playChordVoice(pattern.chords[idx], beatSec * 1.8, pattern.chordVol || 0.022);
     }
 
-    // ベースパート
     const bassFreq = pattern.bass[idx];
     if (bassFreq > 0) {
       playSynthVoice(bassFreq, beatSec * 1.1, pattern.bassInst, pattern.bassVol);
     }
 
-    // メロディーパート
     const note = pattern.melody[idx];
     if (note && note.freq > 0) {
       playSynthVoice(note.freq, beatSec * (note.durMult || 1.2), pattern.leadInst, pattern.leadVol);
@@ -937,10 +960,11 @@ function stopBgm() {
   }
 }
 
-// --- 画面切り替え ＆ コントロールバー配置変更 ---
+// --- 画面切り替え（タイトル画面のみ下部バーを非表示、以降は下部に配置） ---
 function showScreen(screenId) {
   const screens = [
     "screen-title",
+    "screen-menu",
     "screen-battle-setup",
     "screen-study-setup",
     "screen-game",
@@ -952,26 +976,34 @@ function showScreen(screenId) {
   });
   document.getElementById(screenId).classList.remove("hidden");
 
-  const controlBar = document.getElementById("control-bar");
-  const targetSlot = (screenId === "screen-title")
-    ? document.getElementById("top-control-slot")
-    : document.getElementById("bottom-control-slot");
-  targetSlot.appendChild(controlBar);
+  const bottomBar = document.getElementById("bottom-control-bar");
+  if (screenId === "screen-title") {
+    bottomBar.classList.add("hidden");
+  } else {
+    bottomBar.classList.remove("hidden");
+  }
+}
+
+function openMenuScreen() {
+  // タイトル画面からメニュー画面まではタイトルBGMを流し続ける
+  setBgmScene("title");
+  showScreen("screen-menu");
+  const desc = document.getElementById("menu-game-desc").textContent.replace(/\s+/g, " ").trim();
+  speak(`${desc} 対戦モード、勉強モード、成績を見るから選択してください。`);
 }
 
 function initApp() {
   state.activeBgmPattern = buildBgmPattern("title");
+  syncAudioToggleButtons();
 
-  const ttsBtn = document.getElementById("toggle-tts-btn");
-  ttsBtn.addEventListener("click", () => {
-    state.ttsEnabled = !state.ttsEnabled;
-    ttsBtn.textContent = `音声読み上げ: ${state.ttsEnabled ? "オン" : "オフ"}`;
-    ttsBtn.setAttribute("aria-pressed", state.ttsEnabled);
-    if (state.ttsEnabled) {
-      speak("音声読み上げをオンにしました。タンキュウ、テキスト読み上げクイズゲーム。");
-    } else {
-      window.speechSynthesis.cancel();
-    }
+  ["toggle-tts-btn", "bottom-toggle-tts-btn"].forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) btn.addEventListener("click", toggleTts);
+  });
+
+  ["toggle-bgm-btn", "bottom-toggle-bgm-btn"].forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) btn.addEventListener("click", toggleBgm);
   });
 
   document.getElementById("tts-rate").addEventListener("change", (e) => {
@@ -979,18 +1011,27 @@ function initApp() {
     speak(`読み上げ速度を${e.target.options[e.target.selectedIndex].text}に変更しました。`);
   });
 
-  document.getElementById("toggle-bgm-btn").addEventListener("click", toggleBgm);
+  document.getElementById("title-heading").addEventListener("click", openMenuScreen);
+  document.getElementById("title-heading").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openMenuScreen();
+    }
+  });
+  document.getElementById("btn-go-menu").addEventListener("click", openMenuScreen);
+
+  document.getElementById("btn-back-title-from-menu").addEventListener("click", () => {
+    setBgmScene("title");
+    showScreen("screen-title");
+    speak("タイトル画面に戻りました。");
+  });
 
   document.getElementById("btn-mode-battle").addEventListener("click", openBattleSetup);
   document.getElementById("btn-mode-study").addEventListener("click", openStudySetup);
   document.getElementById("btn-show-stats").addEventListener("click", showStatsScreen);
 
-  document.querySelectorAll(".btn-back-title").forEach(btn => {
-    btn.addEventListener("click", () => {
-      setBgmScene("title");
-      showScreen("screen-title");
-      speak("タイトル画面に戻りました。対戦モード、勉強モード、成績を見るから選択してください。");
-    });
+  document.querySelectorAll(".btn-back-menu").forEach(btn => {
+    btn.addEventListener("click", openMenuScreen);
   });
 
   initNpcSelect();
@@ -1013,9 +1054,7 @@ function initApp() {
     if (state.mode === "study" && state.studyMaxQuestions === 0 && state.studyCount > 0) {
       finishStudyGame();
     } else {
-      setBgmScene("title");
-      showScreen("screen-title");
-      speak("ゲームを中断してタイトル画面に戻りました。");
+      openMenuScreen();
     }
   });
 
@@ -1238,7 +1277,7 @@ function handlePlayerSurrender() {
   showScreen("screen-result");
   const msg = `「参った」を選択しました。今回の対戦はあなたの降参（負け）となります。しかし、${state.npc.name}はあなたの実力を考慮し、次回の対戦ではもう少し簡単な問題を出してくれるようになりました。`;
   document.getElementById("result-summary").textContent = msg;
-  speak(`${msg} 操作説明：「タイトルへ戻る」を押すと最初の画面に戻ります。`);
+  speak(`${msg} 操作説明：「メニューへ戻る」を押すとメニュー画面に戻ります。`);
 }
 
 function startStudyGame() {
@@ -1387,7 +1426,7 @@ function finishBattleGame() {
   showScreen("screen-result");
   const summary = `対戦終了！ あなた: ${state.playerScore}点 対 ${state.npc.name}: ${state.npcScore}点。 ${resultText}`;
   document.getElementById("result-summary").textContent = summary;
-  speak(`${summary} 操作説明：「タイトルへ戻る」を押すと最初の画面に戻ります。`);
+  speak(`${summary} 操作説明：「メニューへ戻る」を押すとメニュー画面に戻ります。`);
 }
 
 function recordStudyStat(genreId, isCorrect) {
@@ -1410,7 +1449,7 @@ function finishStudyGame() {
   const rate = state.studyCount > 0 ? Math.round((state.studyCorrect / state.studyCount) * 100) : 0;
   const summary = `勉強モード終了！ ${state.studyCount}問中 ${state.studyCorrect}問正解（正解率 ${rate}%）でした。成績は自動的に保存されました。`;
   document.getElementById("result-summary").textContent = summary;
-  speak(`${summary} 操作説明：「タイトルへ戻る」を押すと最初の画面に戻ります。`);
+  speak(`${summary} 操作説明：「メニューへ戻る」を押すとメニュー画面に戻ります。`);
 }
 
 function showStatsScreen() {
@@ -1456,7 +1495,7 @@ function showStatsScreen() {
   studyHtml += `</tbody></table>`;
   studyContainer.innerHTML = studyHtml;
 
-  speak(`${speechSummary} 操作説明：確認が終わったら「タイトルへ戻る」を押してください。`);
+  speak(`${speechSummary} 操作説明：確認が終わったら「メニューへ戻る」を押してください。`);
 }
 
 if (document.readyState === "loading") {
