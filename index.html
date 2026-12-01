@@ -7,59 +7,78 @@
   <style>
     body {
       font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
-      line-height: 1.6;
-      max-width: 800px;
+      line-height: 1.65;
+      max-width: 820px;
       margin: 0 auto;
       padding: 20px;
-      background-color: #121212;
-      color: #f0f0f0;
+      background-color: #0f141a;
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       min-height: 95vh;
     }
     h1, h2, h3 {
-      border-bottom: 1px solid #444;
-      padding-bottom: 5px;
+      border-bottom: 2px solid #4a5568;
+      padding-bottom: 6px;
+      color: #f8fafc;
     }
     .panel {
-      background-color: #1e1e1e;
-      border: 1px solid #333;
-      padding: 20px;
+      background-color: #1a222d;
+      border: 2px solid #334155;
+      padding: 22px;
       margin-bottom: 20px;
-      border-radius: 8px;
+      border-radius: 10px;
     }
     .hidden {
       display: none;
     }
+    /* ハイコントラストで視認性の高いボタン・セレクトボックス */
     button, select {
-      font-size: 1.1rem;
-      padding: 10px 15px;
-      margin: 5px 5px 5px 0;
+      font-size: 1.15rem;
+      font-weight: bold;
+      padding: 12px 18px;
+      margin: 6px 8px 6px 0;
       cursor: pointer;
-      background-color: #2c3e50;
-      color: #fff;
-      border: 1px solid #4a6fa5;
-      border-radius: 5px;
+      background-color: #1558b0;
+      color: #ffffff;
+      border: 2px solid #60a5fa;
+      border-radius: 6px;
+      transition: background-color 0.15s, color 0.15s;
     }
-    button:hover, button:focus {
-      background-color: #34495e;
-      outline: 3px solid #f1c40f;
+    select {
+      background-color: #1e293b;
+      border-color: #94a3b8;
+    }
+    button:hover, button:focus, select:focus {
+      background-color: #fde047;
+      color: #0f141a;
+      border-color: #ffffff;
+      outline: 3px solid #fde047;
+      outline-offset: 2px;
     }
     .choice-btn {
       display: block;
       width: 100%;
       text-align: left;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      background-color: #1e3a8a;
+      border: 2px solid #93c5fd;
     }
+    /* 開始・次へ進むなどの主要決定ボタン（高コントラストの緑） */
+    .primary-btn {
+      background-color: #137333;
+      border-color: #6ee7b7;
+    }
+    /* パス・降参・リセットなどの注意ボタン（高コントラストの赤） */
     .danger-btn {
-      background-color: #7f2a2a;
-      border-color: #c0392b;
+      background-color: #991b1b;
+      border-color: #fca5a5;
     }
     .control-bar {
-      background-color: #252525;
-      padding: 10px 15px;
-      border: 1px solid #3a3a3a;
-      border-radius: 5px;
+      background-color: #1e293b;
+      padding: 12px 16px;
+      border: 2px solid #475569;
+      border-radius: 8px;
       margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
@@ -67,10 +86,22 @@
       align-items: center;
     }
     .status-box {
-      background-color: #2a2a2a;
-      padding: 12px;
-      border-left: 4px solid #3498db;
-      margin-bottom: 15px;
+      background-color: #243040;
+      padding: 14px;
+      border-left: 5px solid #38bdf8;
+      margin-bottom: 16px;
+      border-radius: 4px;
+    }
+    /* 操作説明ガイド用の強調ボックス */
+    .guide-text {
+      background-color: #0f172a;
+      color: #fde047;
+      border: 1px solid #fde047;
+      padding: 8px 12px;
+      border-radius: 5px;
+      font-weight: bold;
+      margin-top: 10px;
+      margin-bottom: 14px;
     }
     table {
       width: 100%;
@@ -78,9 +109,12 @@
       margin-top: 10px;
     }
     th, td {
-      border: 1px solid #444;
-      padding: 8px;
+      border: 1px solid #64748b;
+      padding: 10px;
       text-align: left;
+    }
+    th {
+      background-color: #243040;
     }
   </style>
 </head>
@@ -105,9 +139,9 @@
     <!-- 1. タイトル画面 -->
     <section id="screen-title" class="panel">
       <h1>タンキュウ<br><small>〜テキスト読み上げクイズゲーム〜</small></h1>
-      <p>モードを選択してください。</p>
-      <button id="btn-mode-battle">対戦モード（NPCとクイズ対決）</button>
-      <button id="btn-mode-study">勉強モード（じっくり知識を習得）</button>
+      <p class="guide-text">操作説明：遊びたいモードのボタンを押してください。</p>
+      <button id="btn-mode-battle" class="primary-btn">対戦モード（NPCとクイズ対決）</button>
+      <button id="btn-mode-study" class="primary-btn">勉強モード（じっくり知識を習得）</button>
       <button id="btn-show-stats">成績・戦績を見る</button>
     </section>
 
@@ -130,9 +164,9 @@
         <option value="9">9問ずつ（計18問）</option>
         <option value="10">10問ずつ（計20問）</option>
       </select>
-      <br><br>
 
-      <button id="btn-start-battle">対戦開始！</button>
+      <p class="guide-text">操作説明：相手と問題数を選んだら「対戦開始！」を押してください。</p>
+      <button id="btn-start-battle" class="primary-btn">対戦開始！</button>
       <button class="btn-back-title">タイトルへ戻る</button>
     </section>
 
@@ -164,9 +198,9 @@
         <option value="20">20問</option>
         <option value="0">無制限（終了するまで）</option>
       </select>
-      <br><br>
 
-      <button id="btn-start-study">勉強開始！</button>
+      <p class="guide-text">操作説明：条件を選んだら「勉強開始！」を押してください。</p>
+      <button id="btn-start-study" class="primary-btn">勉強開始！</button>
       <button class="btn-back-title">タイトルへ戻る</button>
     </section>
 
@@ -176,27 +210,29 @@
       
       <div id="player-ask-area" class="hidden">
         <h3 id="player-ask-title">あなたの出題ターンです</h3>
-        <p>相手にぶつける問題を1つ選んでください。</p>
+        <p class="guide-text">操作説明：相手に出題したい問題のボタンを1つ押してください。</p>
         <div id="player-question-choices"></div>
       </div>
 
       <div id="answer-area" class="hidden">
         <h3 id="question-meta">ジャンル・難易度</h3>
-        <p id="question-text" style="font-size: 1.25rem; font-weight: bold;"></p>
+        <p id="question-text" style="font-size: 1.3rem; font-weight: bold;"></p>
+        <p id="answer-guide" class="guide-text">操作説明：正解だと思う選択肢のボタンを押してください。</p>
         <div id="choices-container"></div>
         
-        <div id="battle-actions" class="hidden" style="margin-top: 15px;">
+        <div id="battle-actions" class="hidden" style="margin-top: 18px;">
           <button id="btn-pass" class="danger-btn">パス（回答しない）</button>
           <button id="btn-surrender" class="danger-btn">参った（降参する）</button>
         </div>
       </div>
 
       <div id="feedback-area" class="hidden status-box" aria-live="assertive">
-        <p id="feedback-text"></p>
-        <button id="btn-next-turn">次へ進む</button>
+        <p id="feedback-text" style="font-size: 1.15rem;"></p>
+        <p class="guide-text">操作説明：内容を確認したら「次へ進む」を押してください。</p>
+        <button id="btn-next-turn" class="primary-btn">次へ進む</button>
       </div>
 
-      <div style="margin-top: 20px;">
+      <div style="margin-top: 24px; border-top: 1px solid #334155; padding-top: 14px;">
         <button id="btn-quit-game">ゲームを中断してタイトルへ</button>
       </div>
     </section>
@@ -204,8 +240,9 @@
     <!-- 5. リザルト画面 -->
     <section id="screen-result" class="panel hidden">
       <h2>結果発表</h2>
-      <div id="result-summary" class="status-box"></div>
-      <button class="btn-back-title">タイトルへ戻る</button>
+      <div id="result-summary" class="status-box" style="font-size: 1.15rem;"></div>
+      <p class="guide-text">操作説明：「タイトルへ戻る」を押すと最初の画面に戻ります。</p>
+      <button class="btn-back-title primary-btn">タイトルへ戻る</button>
     </section>
 
     <!-- 6. 成績画面 -->
@@ -218,8 +255,9 @@
       <div id="stats-study-container"></div>
 
       <br>
+      <p class="guide-text">操作説明：確認が終わったら「タイトルへ戻る」を押してください。</p>
       <button id="btn-reset-stats" class="danger-btn">成績データをリセットする</button>
-      <button class="btn-back-title">タイトルへ戻る</button>
+      <button class="btn-back-title primary-btn">タイトルへ戻る</button>
     </section>
   </main>
 
@@ -502,6 +540,32 @@ function playSeWrong() {
   });
 }
 
+// 和音（複数音同時発音）対応の伴奏プレイヤー
+function playChordVoice(freqs, duration, volume = 0.018) {
+  if (!freqs || freqs.length === 0) return;
+  const ctx = state.audioCtx;
+  const now = ctx.currentTime;
+  const perNoteVol = volume / Math.sqrt(freqs.length);
+
+  freqs.forEach(freq => {
+    if (!freq || freq <= 0) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(perNoteVol, now + 0.04);
+    gain.gain.setValueAtTime(perNoteVol * 0.85, now + duration * 0.65);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.4);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration * 1.45);
+  });
+}
+
 // 楽器音色別シンセ発音関数
 function playSynthVoice(freq, duration, instrument = "lead", volume = 0.035) {
   if (!freq || freq <= 0) return;
@@ -540,43 +604,43 @@ function playSynthVoice(freq, duration, instrument = "lead", volume = 0.035) {
     lfo.stop(now + duration + 0.02);
     osc.stop(now + duration + 0.02);
 
-  } else if (instrument === "moonriver_lead") {
-    // 「ムーンリバー」風：温かく歌うような伸びやかな音色（サイン波＋わずかなビブラートと長い余韻）
-    osc.type = "sine";
+  } else if (instrument === "bright_lead") {
+    // 明るく伸びやかなリード音色（1オクターブ上の倍音を重ねて輝きと深みを表現）
+    osc.type = "triangle";
     osc.frequency.setValueAtTime(freq, now);
 
-    const osc2 = ctx.createOscillator();
-    const gain2 = ctx.createGain();
-    osc2.type = "triangle";
-    osc2.frequency.setValueAtTime(freq, now);
-    gain2.gain.setValueAtTime(volume * 0.25, now);
-    gain2.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.15);
+    const oscOctave = ctx.createOscillator();
+    const gainOctave = ctx.createGain();
+    oscOctave.type = "sine";
+    oscOctave.frequency.setValueAtTime(freq * 2, now);
+    gainOctave.gain.setValueAtTime(0.001, now);
+    gainOctave.gain.linearRampToValueAtTime(volume * 0.28, now + 0.08);
+    gainOctave.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.15);
 
     const lfo = ctx.createOscillator();
     const lfoGain = ctx.createGain();
-    lfo.frequency.value = 4.6;
+    lfo.frequency.value = 4.8;
     lfoGain.gain.setValueAtTime(0, now);
-    lfoGain.gain.linearRampToValueAtTime(3.0, now + Math.min(0.6, duration * 0.4));
+    lfoGain.gain.linearRampToValueAtTime(2.5, now + Math.min(0.5, duration * 0.4));
     lfo.connect(lfoGain);
     lfoGain.connect(osc.frequency);
-    lfoGain.connect(osc2.frequency);
 
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(volume, now + 0.14);
-    gain.gain.setValueAtTime(volume * 0.9, now + duration * 0.8);
+    gain.gain.linearRampToValueAtTime(volume, now + 0.07);
+    gain.gain.setValueAtTime(volume * 0.9, now + duration * 0.75);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.2);
 
     osc.connect(gain);
-    osc2.connect(gain2);
+    oscOctave.connect(gainOctave);
     gain.connect(ctx.destination);
-    gain2.connect(ctx.destination);
+    gainOctave.connect(ctx.destination);
 
     lfo.start(now);
     osc.start(now);
-    osc2.start(now);
+    oscOctave.start(now);
     lfo.stop(now + duration * 1.25);
     osc.stop(now + duration * 1.25);
-    osc2.stop(now + duration * 1.25);
+    oscOctave.stop(now + duration * 1.25);
 
   } else if (instrument === "piano") {
     osc.type = "triangle";
@@ -613,7 +677,7 @@ function playSynthVoice(freq, duration, instrument = "lead", volume = 0.035) {
   }
 }
 
-// --- シーン別BGMパターン生成（起承転結・ランダムメロディ対応） ---
+// --- シーン別BGMパターン生成（起承転結・和音・ランダムメロディ対応） ---
 function buildBgmPattern(sceneName) {
   const generateRandomMelody = (scale, length, restChance = 0.2, holdChance = 0.25) => {
     const seq = [];
@@ -642,96 +706,88 @@ function buildBgmPattern(sceneName) {
   };
 
   if (sceneName === "title") {
-    // タイトル画面：「探求のはじまり」
-    // 『ムーンリバー』のようなゆったりとした3拍子（ワルツ）の伸びやかな旋律（全84拍 ≒ 約44秒）
-    // f: 周波数, d: 伸ばす拍数（0は前の音を継続）
+    // タイトル画面：「探求のはじまり」（明るく希望に満ちた4拍子・和音付き・全96拍 ≒ 44秒）
+    // 起(24拍) -> 承(24拍) -> 転(16拍) -> 結・サビ(32拍)
     const rawMelody = [
-      // 【起】1〜8小節（24拍）：静かに大きく跳躍し、川の流れのように伸びやかに歌い出す
-      { f: 392.00, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       // 1: ソーーー (3拍)
-      { f: 587.33, d: 2 }, { f: 0, d: 0 }, { f: 523.25, d: 1 },  // 2: レーー・ド (跳躍から優しく降りる)
-      { f: 493.88, d: 1.5 }, { f: 440.00, d: 0.5 }, { f: 392.00, d: 1 }, // 3: シ・ラ・ソ
-      { f: 440.00, d: 2 }, { f: 0, d: 0 }, { f: 392.00, d: 1 },  // 4: ラーー・ソ
-      { f: 329.63, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       // 5: ミーーー (3拍)
-      { f: 587.33, d: 2 }, { f: 0, d: 0 }, { f: 523.25, d: 1 },  // 6: レーー・ド
-      { f: 493.88, d: 1.5 }, { f: 440.00, d: 0.5 }, { f: 392.00, d: 1 }, // 7: シ・ラ・ソ
-      { f: 440.00, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       // 8: ラーーー (3拍)
+      // 【起】朝の光の中で扉を開けるような、明るく伸びやかな歌い出し（6小節＝24拍）
+      { f: 523.25, d: 2 }, { f: 0, d: 0 }, { f: 659.25, d: 1 }, { f: 783.99, d: 1 }, // 1: ドーー・ミ・ソ
+      { f: 880.00, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       { f: 783.99, d: 1 }, // 2: ラーーー・ソ
+      { f: 659.25, d: 2 }, { f: 0, d: 0 }, { f: 587.33, d: 1 }, { f: 523.25, d: 1 }, // 3: ミーー・レ・ド
+      { f: 587.33, d: 4 }, { f: 0, d: 0 }, { f: 0, d: 0 },       { f: 0, d: 0 },      // 4: レーーーー
+      { f: 523.25, d: 2 }, { f: 0, d: 0 }, { f: 659.25, d: 1 }, { f: 783.99, d: 1 }, // 5: ドーー・ミ・ソ
+      { f: 1046.50, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },      { f: 987.77, d: 1 }, // 6: 高いドーーー・シ
 
-      // 【承】9〜16小節（24拍）：未知の世界へ一歩踏み出し、心が少しずつ高鳴る
-      { f: 392.00, d: 1 }, { f: 493.88, d: 1 }, { f: 587.33, d: 1 }, // 9: ソ・シ・レ
-      { f: 659.25, d: 2 }, { f: 0, d: 0 }, { f: 587.33, d: 1 },  // 10: ミーー・レ
-      { f: 523.25, d: 2 }, { f: 0, d: 0 }, { f: 493.88, d: 1 },  // 11: ドーー・シ
-      { f: 440.00, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       // 12: ラーーー
-      { f: 349.23, d: 1 }, { f: 440.00, d: 1 }, { f: 523.25, d: 1 }, // 13: ファ・ラ・ド
-      { f: 587.33, d: 2 }, { f: 0, d: 0 }, { f: 523.25, d: 1 },  // 14: レーー・ド
-      { f: 493.88, d: 2 }, { f: 0, d: 0 }, { f: 440.00, d: 1 },  // 15: シーー・ラ
-      { f: 493.88, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       // 16: シーーー
+      // 【承】好奇心が膨らみ、冒険へ踏み出す軽やかな展開（6小節＝24拍）
+      { f: 880.00, d: 2 }, { f: 0, d: 0 }, { f: 783.99, d: 1 }, { f: 659.25, d: 1 }, // 7: ラーー・ソ・ミ
+      { f: 783.99, d: 4 }, { f: 0, d: 0 }, { f: 0, d: 0 },       { f: 0, d: 0 },      // 8: ソーーーー
+      { f: 698.46, d: 2 }, { f: 0, d: 0 }, { f: 880.00, d: 1 }, { f: 783.99, d: 1 }, // 9: ファーー・ラ・ソ
+      { f: 659.25, d: 2 }, { f: 0, d: 0 }, { f: 523.25, d: 2 }, { f: 0, d: 0 },      // 10: ミーー・ドーー
+      { f: 587.33, d: 2 }, { f: 0, d: 0 }, { f: 659.25, d: 1 }, { f: 783.99, d: 1 }, // 11: レーー・ミ・ソ
+      { f: 783.99, d: 4 }, { f: 0, d: 0 }, { f: 0, d: 0 },       { f: 0, d: 0 },      // 12: ソーーーー
 
-      // 【転】17〜20小節（12拍）：少し切なくドラマチックな広がり（ブリッジ）
-      { f: 659.25, d: 2 }, { f: 0, d: 0 }, { f: 587.33, d: 1 },  // 17: ミーー・レ
-      { f: 523.25, d: 2 }, { f: 0, d: 0 }, { f: 659.25, d: 1 },  // 18: ドーー・ミ
-      { f: 587.33, d: 2 }, { f: 0, d: 0 }, { f: 493.88, d: 1 },  // 19: レーー・シ
-      { f: 440.00, d: 2 }, { f: 0, d: 0 }, { f: 493.88, d: 1 },  // 20: ラーー・シ
+      // 【転】新しい景色を見渡すドラマチックなブリッジ（4小節＝16拍）
+      { f: 880.00, d: 2 }, { f: 0, d: 0 }, { f: 987.77, d: 1 }, { f: 1046.50, d: 1 }, // 13: ラーー・シ・高いド
+      { f: 987.77, d: 2 }, { f: 0, d: 0 }, { f: 783.99, d: 2 }, { f: 0, d: 0 },       // 14: シーー・ソーー
+      { f: 698.46, d: 2 }, { f: 0, d: 0 }, { f: 783.99, d: 1 }, { f: 880.00, d: 1 },  // 15: ファーー・ソ・ラ
+      { f: 987.77, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       { f: 783.99, d: 1 },  // 16: シーーー・ソ
 
-      // 【結・サビ】21〜28小節（24拍）：最も伸びやかで温かいクライマックスから静かな着地へ
-      { f: 523.25, d: 2 }, { f: 0, d: 0 }, { f: 659.25, d: 1 },  // 21: ドーー・ミ
-      { f: 783.99, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       // 22: 高いソーーー (最高音で伸びる)
-      { f: 659.25, d: 2 }, { f: 0, d: 0 }, { f: 587.33, d: 1 },  // 23: ミーー・レ
-      { f: 523.25, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       // 24: ドーーー
-      { f: 440.00, d: 2 }, { f: 0, d: 0 }, { f: 523.25, d: 1 },  // 25: ラーー・ド
-      { f: 493.88, d: 2 }, { f: 0, d: 0 }, { f: 440.00, d: 1 },  // 26: シーー・ラ
-      { f: 392.00, d: 3 }, { f: 0, d: 0 }, { f: 0, d: 0 },       // 27: ソーーー
-      { f: 392.00, d: 2 }, { f: 0, d: 0 }, { f: 0, d: 0 }        // 28: (余韻のブレス)
+      // 【結・サビ】最も明るく壮大に歌い上げるクライマックス（8小節＝32拍）
+      { f: 1046.50, d: 2 }, { f: 0, d: 0 }, { f: 987.77, d: 1 }, { f: 880.00, d: 1 },  // 17: 高いドーー・シ・ラ
+      { f: 783.99, d: 3 },  { f: 0, d: 0 }, { f: 0, d: 0 },      { f: 659.25, d: 1 },  // 18: ソーーー・ミ
+      { f: 880.00, d: 2 },  { f: 0, d: 0 }, { f: 1046.50, d: 1 }, { f: 987.77, d: 1 }, // 19: ラーー・高いド・シ
+      { f: 783.99, d: 4 },  { f: 0, d: 0 }, { f: 0, d: 0 },      { f: 0, d: 0 },       // 20: ソーーーー
+      { f: 698.46, d: 2 },  { f: 0, d: 0 }, { f: 880.00, d: 1 }, { f: 783.99, d: 1 },  // 21: ファーー・ラ・ソ
+      { f: 659.25, d: 2 },  { f: 0, d: 0 }, { f: 587.33, d: 1 }, { f: 659.25, d: 1 },  // 22: ミーー・レ・ミ
+      { f: 523.25, d: 4 },  { f: 0, d: 0 }, { f: 0, d: 0 },      { f: 0, d: 0 },       // 23: ドーーーー（堂々とした着地）
+      { f: 523.25, d: 2 },  { f: 0, d: 0 }, { f: 0, d: 0 },      { f: 0, d: 0 }        // 24: 温かな余韻
     ];
 
-    // 3拍子のワルツ伴奏（1小節ごとに「低音 → 和音1 → 和音2」）計28小節＝84拍
-    const waltzChords = [
-      // 起 (8小節)
-      [130.81, 196.00, 246.94], // Cmaj7
-      [110.00, 164.81, 220.00], // Am
-      [87.31,  174.61, 220.00], // F
-      [130.81, 196.00, 261.63], // C
-      [87.31,  174.61, 220.00], // F
-      [130.81, 196.00, 261.63], // C
-      [146.83, 220.00, 261.63], // Dm7
-      [98.00,  196.00, 246.94], // G
-      // 承 (8小節)
-      [164.81, 246.94, 293.66], // Em7
-      [110.00, 164.81, 220.00], // Am
-      [146.83, 220.00, 261.63], // Dm7
-      [98.00,  196.00, 246.94], // G
-      [174.61, 220.00, 261.63], // Fmaj7
-      [164.81, 196.00, 246.94], // Em
-      [146.83, 174.61, 220.00], // Dm
-      [98.00,  174.61, 246.94], // G7
+    // 温かく厚みのある和音進行（1小節＝4拍ごとに1拍目と3拍目で和音を響かせる）
+    const chordProgression = [
+      // 起 (6小節)
+      [130.81, 261.63, 329.63, 392.00], // C
+      [174.61, 261.63, 349.23, 440.00], // F
+      [130.81, 261.63, 329.63, 392.00], // C
+      [196.00, 246.94, 349.23, 392.00], // G7
+      [130.81, 261.63, 329.63, 493.88], // Cmaj7
+      [110.00, 220.00, 329.63, 392.00], // Am7
+      // 承 (6小節)
+      [174.61, 261.63, 349.23, 440.00], // F
+      [130.81, 261.63, 329.63, 392.00], // C
+      [146.83, 220.00, 349.23, 440.00], // Dm7
+      [164.81, 246.94, 329.63, 392.00], // Em7
+      [146.83, 220.00, 349.23, 440.00], // Dm7
+      [196.00, 246.94, 349.23, 392.00], // G7
       // 転 (4小節)
-      [110.00, 164.81, 246.94], // Am9
-      [146.83, 220.00, 293.66], // Dm
-      [98.00,  196.00, 246.94], // G
-      [164.81, 207.65, 246.94], // E7 (ドラマチックな転調感)
+      [174.61, 261.63, 349.23, 440.00], // Fmaj7
+      [164.81, 246.94, 329.63, 392.00], // Em7
+      [146.83, 220.00, 349.23, 440.00], // Dm7
+      [196.00, 246.94, 349.23, 493.88], // G13
       // 結・サビ (8小節)
-      [110.00, 164.81, 220.00], // Am
-      [174.61, 220.00, 261.63], // F
-      [130.81, 196.00, 246.94], // Cmaj7
-      [110.00, 164.81, 220.00], // Am
-      [146.83, 174.61, 220.00], // Dm
-      [98.00,  174.61, 246.94], // G7
-      [130.81, 196.00, 246.94], // Cmaj7
-      [130.81, 196.00, 261.63]  // C (着地)
+      [130.81, 261.63, 329.63, 392.00], // C
+      [164.81, 246.94, 329.63, 392.00], // Em
+      [110.00, 220.00, 329.63, 440.00], // Am
+      [130.81, 261.63, 329.63, 392.00], // C/G
+      [174.61, 261.63, 349.23, 440.00], // F
+      [146.83, 220.00, 349.23, 392.00], // Dm7 / G
+      [130.81, 261.63, 329.63, 392.00], // C
+      [130.81, 261.63, 329.63, 493.88]  // Cmaj7
     ];
 
-    const bass = [];
-    waltzChords.forEach(chord => {
-      bass.push(chord[0], chord[1], chord[2]);
+    const chords = [];
+    chordProgression.forEach(c => {
+      // 1拍目にフル和音、3拍目に上声部の優しい和音を鳴らしてリズムと深みを出す
+      chords.push(c, null, [c[1], c[2], c[3]], null);
     });
 
     return {
-      tempo: 520, // 1拍 = 0.52秒 × 84拍 ≒ 43.7秒のゆったりワルツ
-      leadInst: "moonriver_lead",
-      leadVol: 0.042,
-      bassInst: "piano",
-      bassVol: 0.022,
+      tempo: 460, // 0.46秒 × 96拍 ≒ 44.1秒
+      leadInst: "bright_lead",
+      leadVol: 0.036,
+      chords: chords,
+      chordVol: 0.026,
       melody: rawMelody.map(m => ({ freq: m.f, durMult: m.d })),
-      bass: bass
+      bass: new Array(96).fill(0)
     };
   }
 
@@ -846,15 +902,22 @@ function startBgm() {
 
   const playStep = () => {
     if (!state.bgmEnabled) return;
-    const len = pattern.bass.length;
+    const len = pattern.melody.length;
     const idx = step % len;
     const beatSec = pattern.tempo / 1000;
 
+    // 和音パート（タイトル画面の深みのある和音）
+    if (pattern.chords && pattern.chords[idx]) {
+      playChordVoice(pattern.chords[idx], beatSec * 1.8, pattern.chordVol || 0.022);
+    }
+
+    // ベースパート
     const bassFreq = pattern.bass[idx];
     if (bassFreq > 0) {
       playSynthVoice(bassFreq, beatSec * 1.1, pattern.bassInst, pattern.bassVol);
     }
 
+    // メロディーパート
     const note = pattern.melody[idx];
     if (note && note.freq > 0) {
       playSynthVoice(note.freq, beatSec * (note.durMult || 1.2), pattern.leadInst, pattern.leadVol);
@@ -1073,7 +1136,7 @@ function startPlayerAskPhase() {
   const container = document.getElementById("player-question-choices");
   container.innerHTML = "";
 
-  let speechText = `あなたの出題ターンです。相手にぶつける問題を1つ選んでください。`;
+  let speechText = `あなたの出題ターンです。操作説明：相手に出題したい問題のボタンを1つ押してください。`;
 
   shuffled.forEach((q, i) => {
     const btn = document.createElement("button");
@@ -1118,7 +1181,7 @@ function resolveNpcAnswer(q) {
 
   updateBattleHeader();
   document.getElementById("feedback-text").textContent = msg;
-  speak(msg);
+  speak(`${msg} 操作説明：内容を確認したら「次へ進む」を押してください。`);
   state.isPlayerAsking = false;
 }
 
@@ -1137,7 +1200,7 @@ function startNpcAskPhase() {
   state.usedQuestionIndices.add(q._idx);
   state.npcTurnCount++;
 
-  renderQuestionToAnswer(q, `${state.npc.name}からの出題`);
+  renderQuestionToAnswer(q, `${state.npc.name}からの出題`, true);
 }
 
 function handlePlayerPass() {
@@ -1156,7 +1219,7 @@ function handlePlayerPass() {
   const msg = `パスしました。正解は「${correctText}」でした。${state.npc.name}は少し手加減して、次の出題難易度をレベル${state.currentBattleDifficulty}に下げてくれました。`;
   updateBattleHeader();
   document.getElementById("feedback-text").textContent = msg;
-  speak(msg);
+  speak(`${msg} 操作説明：内容を確認したら「次へ進む」を押してください。`);
   state.isPlayerAsking = true;
 }
 
@@ -1175,7 +1238,7 @@ function handlePlayerSurrender() {
   showScreen("screen-result");
   const msg = `「参った」を選択しました。今回の対戦はあなたの降参（負け）となります。しかし、${state.npc.name}はあなたの実力を考慮し、次回の対戦ではもう少し簡単な問題を出してくれるようになりました。`;
   document.getElementById("result-summary").textContent = msg;
-  speak(msg);
+  speak(`${msg} 操作説明：「タイトルへ戻る」を押すと最初の画面に戻ります。`);
 }
 
 function startStudyGame() {
@@ -1209,14 +1272,20 @@ function nextStudyQuestion() {
   const maxLabel = state.studyMaxQuestions === 0 ? "無制限" : `${state.studyMaxQuestions}問`;
   document.getElementById("game-header").textContent = `【勉強モード】第${state.studyCount}問（全${maxLabel}） | 現在の正解数: ${state.studyCorrect}問`;
 
-  renderQuestionToAnswer(q, `第${state.studyCount}問`);
+  renderQuestionToAnswer(q, `第${state.studyCount}問`, false);
 }
 
-function renderQuestionToAnswer(q, prefixText) {
+function renderQuestionToAnswer(q, prefixText, isBattle = false) {
   const diffNames = { 1: "簡単", 2: "普通", 3: "難しい", 4: "博士" };
   const metaText = `${prefixText} ｜ ジャンル：${GENRES[q.genre]} ｜ 難易度：${diffNames[q.difficulty]}`;
   document.getElementById("question-meta").textContent = metaText;
   document.getElementById("question-text").textContent = q.question;
+
+  const guideEl = document.getElementById("answer-guide");
+  const guideMsg = isBattle
+    ? "操作説明：選択肢のボタンを押して回答するか、「パス」「参った」を選んでください。"
+    : "操作説明：正解だと思う選択肢のボタンを押してください。";
+  guideEl.textContent = guideMsg;
 
   const container = document.getElementById("choices-container");
   container.innerHTML = "";
@@ -1233,6 +1302,7 @@ function renderQuestionToAnswer(q, prefixText) {
     container.appendChild(btn);
   });
 
+  speechText += ` ${guideMsg}`;
   speak(speechText);
 }
 
@@ -1264,7 +1334,7 @@ function handleAnswerSubmit(selectedIndex) {
   }
 
   document.getElementById("feedback-text").textContent = msg;
-  speak(msg);
+  speak(`${msg} 操作説明：内容を確認したら「次へ進む」を押してください。`);
 }
 
 function proceedNextTurn() {
@@ -1317,7 +1387,7 @@ function finishBattleGame() {
   showScreen("screen-result");
   const summary = `対戦終了！ あなた: ${state.playerScore}点 対 ${state.npc.name}: ${state.npcScore}点。 ${resultText}`;
   document.getElementById("result-summary").textContent = summary;
-  speak(summary);
+  speak(`${summary} 操作説明：「タイトルへ戻る」を押すと最初の画面に戻ります。`);
 }
 
 function recordStudyStat(genreId, isCorrect) {
@@ -1340,7 +1410,7 @@ function finishStudyGame() {
   const rate = state.studyCount > 0 ? Math.round((state.studyCorrect / state.studyCount) * 100) : 0;
   const summary = `勉強モード終了！ ${state.studyCount}問中 ${state.studyCorrect}問正解（正解率 ${rate}%）でした。成績は自動的に保存されました。`;
   document.getElementById("result-summary").textContent = summary;
-  speak(summary);
+  speak(`${summary} 操作説明：「タイトルへ戻る」を押すと最初の画面に戻ります。`);
 }
 
 function showStatsScreen() {
@@ -1386,7 +1456,7 @@ function showStatsScreen() {
   studyHtml += `</tbody></table>`;
   studyContainer.innerHTML = studyHtml;
 
-  speak(speechSummary);
+  speak(`${speechSummary} 操作説明：確認が終わったら「タイトルへ戻る」を押してください。`);
 }
 
 if (document.readyState === "loading") {
