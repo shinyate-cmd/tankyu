@@ -525,7 +525,49 @@ const EXTRA_QUIZ_DATA = [
   { genre: 7, difficulty: 1, question: "1日は何時間でしょう？", choices: ["12時間", "24時間", "36時間", "48時間"], answer: 1, explanation: "1日は24時間です。" },
   { genre: 7, difficulty: 2, question: "三角形の内角の和は何度でしょう？", choices: ["90度", "180度", "270度", "360度"], answer: 1, explanation: "どんな三角形でも3つの内角を足すと180度になります。" },
   { genre: 7, difficulty: 3, question: "じゃんけんで「グー」「チョキ」「パー」のうち、チョキに勝つ手はどれでしょう？", choices: ["グー", "チョキ", "パー", "どれも同じ"], answer: 0, explanation: "グーはチョキに勝ち、パーに負けます。" },
-  { genre: 7, difficulty: 4, question: "チェスの盤面は、縦と横にそれぞれ何マスずつ並んでいるでしょう？", choices: ["6マス", "8マス", "9マス", "10マス"], answer: 1, explanation: "チェス盤は縦8マス×横8マスの合計64マスです。" }
+  { genre: 7, difficulty: 4, question: "チェスの盤面は、縦と横にそれぞれ何マスずつ並んでいるでしょう？", choices: ["6マス", "8マス", "9マス", "10マス"], answer: 1, explanation: "チェス盤は縦8マス×横8マスの合計64マスです。" },
+  // --- 追加第4弾（各ジャンル4問・計28問） ---
+  // 1: 歴史・地理・社会
+  { genre: 1, difficulty: 1, question: "日本で一番東にある島（南鳥島）が属している都道府県はどこでしょう？", choices: ["北海道", "千葉県", "東京都", "沖縄県"], answer: 2, explanation: "南鳥島は小笠原諸島に属し、行政区分は東京都小笠原村です。" },
+  { genre: 1, difficulty: 2, question: "1964年にアジアで初めてオリンピックが開催された都市はどこでしょう？", choices: ["大阪", "東京", "札幌", "ソウル"], answer: 1, explanation: "1964年に第18回夏季オリンピックが東京で開催されました。" },
+  { genre: 1, difficulty: 3, question: "日本の裁判制度で、原則として3回まで裁判を受けられる仕組みを何というでしょう？", choices: ["三権分立", "三審制", "陪審制", "裁判員制度"], answer: 1, explanation: "第一審・控訴審・上告審の最大3回審理を受けられる三審制です。" },
+  { genre: 1, difficulty: 4, question: "1894年から1895年にかけて起こった、日本と清の戦争の講和条約は何でしょう？", choices: ["ポーツマス条約", "下関条約", "日米和親条約", "サンフランシスコ平和条約"], answer: 1, explanation: "山口県の下関で結ばれた下関条約によって日清戦争が終結しました。" },
+
+  // 2: 文学・語学・芸術
+  { genre: 2, difficulty: 1, question: "『ごんぎつね』や『手袋を買いに』を書いた児童文学作家は誰でしょう？", choices: ["新美南吉", "宮沢賢治", "小川未明", "芥川龍之介"], answer: 0, explanation: "愛知県半田市出身の児童文学作家、新美南吉の作品です。" },
+  { genre: 2, difficulty: 2, question: "「急がば回れ」に似た意味の、物事には順序があることを表すことわざはどれでしょう？", choices: ["塵も積もれば山となる", "石の上にも三年", "急いては事を仕損じる", "猿も木から落ちる"], answer: 2, explanation: "あわてて急ぐと失敗しやすいという戒めです。" },
+  { genre: 2, difficulty: 3, question: "英語で「10月」を表す単語はどれでしょう？", choices: ["August", "September", "October", "November"], answer: 2, explanation: "October（オクトーバー）が10月を表します。" },
+  { genre: 2, difficulty: 4, question: "『叫び』を描いたノルウェー出身の画家は誰でしょう？", choices: ["エドヴァルド・ムンク", "パブロ・ピカソ", "アンリ・マティス", "マルク・シャガール"], answer: 0, explanation: "不安や孤独を表現した『叫び』はムンクの代表作です。" },
+
+  // 3: 科学・自然
+  { genre: 3, difficulty: 1, question: "氷が溶けて水になり、さらに温めると何になるでしょう？", choices: ["水蒸気（気体）", "雪", "霜", "氷のまま"], answer: 0, explanation: "水は個体（氷）・液体（水）・気体（水蒸気）の三態に変化します。" },
+  { genre: 3, difficulty: 2, question: "人間の体の中で、最も大きな臓器（内臓）は何でしょう？", choices: ["心臓", "胃", "肝臓", "肺"], answer: 2, explanation: "肝臓は成人で約1.2〜1.5kgある最大の臓器です。" },
+  { genre: 3, difficulty: 3, question: "地球が太陽の周りを1周する動きを何というでしょう？", choices: ["自転", "公転", "歳差", "潮汐"], answer: 1, explanation: "地球は1年かけて太陽の周りを公転しています。" },
+  { genre: 3, difficulty: 4, question: "音の高低（ピッチ）を決める、1秒間の振動数の単位は何でしょう？", choices: ["デシベル", "ヘルツ", "ワット", "ボルト"], answer: 1, explanation: "周波数（振動数）の単位はヘルツ（Hz）です。" },
+
+  // 4: 芸能・音楽・映画
+  { genre: 4, difficulty: 1, question: "童謡『チューリップ』の歌詞で、並んでいる花の色は「あか・しろ」とあと一つは何でしょう？", choices: ["きいろ", "あお", "ぴんく", "むらさき"], answer: 0, explanation: "「さいた さいた チューリップの花が ならんだ ならんだ あか しろ きいろ」です。" },
+  { genre: 4, difficulty: 2, question: "クラシック音楽の「四重奏」のことを英語で何というでしょう？", choices: ["デュオ", "トリオ", "カルテット", "クインテット"], answer: 2, explanation: "4人（4パート）による演奏をカルテット（quartet）と呼びます。" },
+  { genre: 4, difficulty: 3, question: "映画『スター・ウォーズ』シリーズで、ジェダイが使う光る剣の武器は何でしょう？", choices: ["ライトセーバー", "ビームサーベル", "マスターソード", "ブラスター"], answer: 0, explanation: "ジェダイやシスが扱う光の刃の剣がライトセーバーです。" },
+  { genre: 4, difficulty: 4, question: "歌劇『カルメン』を作曲したフランスの作曲家は誰でしょう？", choices: ["ビゼー", "ドビュッシー", "ラヴェル", "サン＝サーンス"], answer: 0, explanation: "ジョルジュ・ビゼーの代表作であるオペラです。" },
+
+  // 5: アニメ・漫画・ゲーム
+  { genre: 5, difficulty: 1, question: "『アンパンマン』で、アンパンマンの顔を焼いてくれるパン屋のおじさんは誰でしょう？", choices: ["ジャムおじさん", "バタコさん", "カレーパンマン", "しょくぱんまん"], answer: 0, explanation: "パン工場のジャムおじさんが新しい顔を焼きます。" },
+  { genre: 5, difficulty: 2, question: "『ポケットモンスター』で、ピカチュウが進化すると何になるでしょう？", choices: ["ピチュー", "ライチュウ", "イーブイ", "プラスル"], answer: 1, explanation: "「かみなりのいし」を使うとライチュウに進化します。" },
+  { genre: 5, difficulty: 3, question: "将棋をモチーフにしたボードゲームではなく、サイコロを振って駒を進めゴールを目指す日本の定番遊びは何でしょう？", choices: ["すごろく", "オセロ", "囲碁", "百人一首"], answer: 0, explanation: "サイコロの出目に応じてマスを進む双六（すごろく）です。" },
+  { genre: 5, difficulty: 4, question: "ゲーム『パックマン』を生み出した、日本のゲームメーカーは当時どこでしょう？", choices: ["ナムコ", "カプコン", "コナミ", "セガ"], answer: 0, explanation: "1980年にナムコ（現バンダイナムコエンターテインメント）から発表されました。" },
+
+  // 6: 生活・グルメ・雑学
+  { genre: 6, difficulty: 1, question: "うどんの原料として主に使われる穀物は何でしょう？", choices: ["小麦", "そば", "とうもろこし", "大麦"], answer: 0, explanation: "うどんは小麦粉を水と塩でこねて作ります。" },
+  { genre: 6, difficulty: 2, question: "お箸を使ってはいけないとされているマナーで、料理から料理へ直接移すこと（または突き刺すこと）のうち、お箸で食べ物を突き刺すことを何というでしょう？", choices: ["刺し箸", "迷い箸", "ねぶり箸", "渡し箸"], answer: 0, explanation: "食べ物を突き刺すのは「刺し箸（立て箸）」としてマナー違反とされます。" },
+  { genre: 6, difficulty: 3, question: "日本茶のうち、摘んだ茶葉を蒸さずに釜で炒って作るお茶を主に何というでしょう？", choices: ["釜炒り茶", "抹茶", "玉露", "ほうじ茶"], answer: 0, explanation: "九州地方などで伝統的に作られる釜炒り茶です。" },
+  { genre: 6, difficulty: 4, question: "国際郵便や海外旅行で使われるパスポート（旅券）は、現在日本では誰の名前で発行されているでしょう？", choices: ["内閣総理大臣", "外務大臣", "法務大臣", "国土交通大臣"], answer: 1, explanation: "日本の旅券は日本国外務大臣の名義で発行されます。" },
+
+  // 7: その他
+  { genre: 7, difficulty: 1, question: "1キロメートルは何メートルでしょう？", choices: ["100メートル", "500メートル", "1,000メートル", "10,000メートル"], answer: 2, explanation: "「キロ」は1,000倍を表す接頭語です。" },
+  { genre: 7, difficulty: 2, question: "100年をひとまとまりとして数える単位を何というでしょう？", choices: ["10年代", "1世紀", "1千年紀", "1エポック"], answer: 1, explanation: "100年間を1世紀（センチュリー）と数えます。" },
+  { genre: 7, difficulty: 3, question: "赤・青・黄の「光の三原色」ではなく「色の三原色」は、シアン・マゼンタとあと一つは何でしょう？", choices: ["イエロー", "グリーン", "ホワイト", "レッド"], answer: 0, explanation: "印刷などで使われる減法混色の三原色はシアン・マゼンタ・イエローです。" },
+  { genre: 7, difficulty: 4, question: "トランプの4つのマークのうち、一般的に「季節」で「春」や「愛」を象徴するとされるものはどれでしょう？", choices: ["スペード", "ハート", "ダイヤ", "クラブ"], answer: 1, explanation: "ハートは愛や春を象徴するマークとよく説明されます。" }
 ];
 // 基本問題と追加問題を結合してゲーム全体で使用
 const QUIZ_DATA = BASE_QUIZ_DATA.concat(EXTRA_QUIZ_DATA);
